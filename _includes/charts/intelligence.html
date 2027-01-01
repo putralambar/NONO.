@@ -4,9 +4,12 @@
 {% include components/timeline.html %}
 {% else %}
 <div class="stats">{% for series in site.data.generated.statistics %}
-{% assign key = series[0] %}<table><caption>{{ t[key] }}</caption><tbody>
-{% for pair in series[1] %}{% assign tag = pair[0] %}<tr><th scope="row">{{ t[tag] | default:tag | escape }}</th><td><meter min="0" max="{{ pubs.size }}" value="{{ pair[1] }}">{{ pair[1] }}</meter> {{ pair[1] }}</td></tr>{% endfor %}
-</tbody></table>{% endfor %}</div>{% endif %}
+{% assign key = series[0] %}<div class="stat-card"><table><caption>{{ t[key] }}</caption><tbody>
+{% if series[1].size > 12 %}{% for pair in series[1] limit:5 %}{% assign tag = pair[0] %}<tr><th scope="row">{{ t[tag] | default:tag | escape }}</th><td><meter min="0" max="{{ pubs.size }}" value="{{ pair[1] }}">{{ pair[1] }}</meter> {{ pair[1] }}</td></tr>{% endfor %}
+{% else %}{% for pair in series[1] %}{% assign tag = pair[0] %}<tr><th scope="row">{{ t[tag] | default:tag | escape }}</th><td><meter min="0" max="{{ pubs.size }}" value="{{ pair[1] }}">{{ pair[1] }}</meter> {{ pair[1] }}</td></tr>{% endfor %}{% endif %}
+</tbody></table>
+{% if series[1].size > 12 %}<details class="stat-more"><summary>{{ t.show_all }} ({{ series[1].size | minus:5 }})</summary><table><tbody>{% for pair in series[1] offset:5 %}{% assign tag = pair[0] %}<tr><th scope="row">{{ t[tag] | default:tag | escape }}</th><td><meter min="0" max="{{ pubs.size }}" value="{{ pair[1] }}">{{ pair[1] }}</meter> {{ pair[1] }}</td></tr>{% endfor %}</tbody></table></details>{% endif %}
+</div>{% endfor %}</div>{% endif %}
 {% assign networks = 'coauthors,topics' | split:',' %}
 {% for key in networks %}
 <section id="{{ key }}" data-net="{{ key }}" {% if key == 'coauthors' %}data-person="{{ site.data.profile.name | escape }}"{% endif %}><h2>{{ t[key] }}</h2>

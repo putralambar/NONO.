@@ -28,7 +28,7 @@ function graph(section,data,t){
  function draw(){
    const current=select.value,query=normalize(input.value)
    const matches=ranked.filter(item=>normalize(item.name).includes(query))
-   const visible=matches.slice(0,kind==='topics'?48:14)
+   const visible=matches.slice(0,kind==='topics'?24:8)
    canvas.replaceChildren();info.replaceChildren()
    if(kind==='topics'){
      const cloud=el('div',null,'topic-cloud')
@@ -66,13 +66,21 @@ function graph(section,data,t){
    const selected=ranked.find(item=>item.name===current)
    const records=kind==='coauthors'&&selected?.records?.length?selected.records:nodes[current]
    info.append(el('h3',current+' · '+records.length))
-   const list=el('div',null,'selection-list')
-   for(const slug of records){
-     const link=el('a',data.titles[slug]||slug,'line')
-     link.href=document.documentElement.dataset.home+'publications/'+slug+'/'
-     list.append(link)
+   const addRecords=(list,slugs)=>{
+     for(const slug of slugs){
+       const link=el('a',data.titles[slug]||slug,'line')
+       link.href=document.documentElement.dataset.home+'publications/'+slug+'/'
+       list.append(link)
+     }
    }
-   info.append(list)
+   const list=el('div',null,'selection-list')
+   addRecords(list,records.slice(0,5));info.append(list)
+   if(records.length>5){
+     const more=el('details',null,'selection-more')
+     more.append(el('summary',t.show_all+' ('+(records.length-5)+')'))
+     const rest=el('div',null,'selection-list')
+     addRecords(rest,records.slice(5));more.append(rest);info.append(more)
+   }
  }
  input.oninput=()=>{updateChoices();draw()}
  select.onchange=draw
