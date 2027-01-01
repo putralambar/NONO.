@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://nono.my.id/feed.xml" rel="self" type="application/atom+xml" /><link href="https://nono.my.id/" rel="alternate" type="text/html" hreflang="en" /><updated>2027-01-01T21:08:45+07:00</updated><id>https://nono.my.id/feed.xml</id><title type="html">Nono Heryana | Academic Research Portfolio</title><subtitle>Nono Heryana, Universitas Singaperbangsa Karawang. Research on Human-Computer Interaction, Information Systems, and Educational Technology.</subtitle><entry xml:lang="en"><title type="html">Explainable AI in Finance: Beyond Predictive Accuracy</title><link href="https://nono.my.id/blog/explainable-ai-in-finance/" rel="alternate" type="text/html" title="Explainable AI in Finance: Beyond Predictive Accuracy" /><published>2027-01-01T00:00:00+07:00</published><updated>2027-01-01T00:00:00+07:00</updated><id>https://nono.my.id/blog/explainable-ai-in-finance</id><content type="html" xml:base="https://nono.my.id/blog/explainable-ai-in-finance/"><![CDATA[<p>A machine learning model with high predictive accuracy does not necessarily produce accountable financial decisions. When a model predicts declining stock prices, increasing credit risk, or changing market volatility, the relevant question is not merely whether the prediction is accurate, but why the model produces that prediction.</p>
+
+<p>This question lies at the center of Explainable Artificial Intelligence (XAI) in finance.</p>
+
+<h2 id="from-prediction-to-interpretation">From Prediction to Interpretation</h2>
+
+<p>Machine learning has expanded the analytical capabilities of financial research. Algorithms such as Random Forest, XGBoost, LightGBM, and Artificial Neural Networks can capture nonlinear relationships and complex interactions among economic and financial variables.</p>
+
+<p>However, increasing model complexity often makes it difficult to understand the mechanisms underlying individual predictions. This limitation is commonly described as the black-box problem.</p>
+
+<p>Explainable AI encompasses methods designed to help users understand model behavior, identify the variables contributing to predictions, and examine how these contributions change across different conditions.</p>
+
+<p>In finance, interpretability is particularly important because model-based decisions may have economic, regulatory, and institutional consequences.</p>
+
+<h2 id="explainable-ai-methods">Explainable AI Methods</h2>
+
+<h3 id="1-shap-shapley-additive-explanations">1. SHAP (SHapley Additive exPlanations)</h3>
+
+<p>SHAP draws on Shapley values from cooperative game theory to allocate feature contributions to the difference between an individual prediction and a baseline model output.</p>
+
+<p>In stock return prediction, SHAP can be used to examine the contributions of variables such as:</p>
+
+<ul>
+  <li>Historical returns.</li>
+  <li>Market volatility.</li>
+  <li>Trading volume.</li>
+  <li>Moving averages.</li>
+  <li>Relative Strength Index (RSI).</li>
+  <li>Exchange rates.</li>
+  <li>Interest rates.</li>
+  <li>Credit Default Swaps (CDS).</li>
+  <li>Jakarta Composite Index (JKSE).</li>
+</ul>
+
+<p>SHAP provides local explanations for individual observations and supports global interpretation through aggregated feature attributions.</p>
+
+<p>Reference: <a href="https://arxiv.org/abs/1705.07874">Lundberg and Lee (2017)</a>.</p>
+
+<h3 id="2-lime-local-interpretable-model-agnostic-explanations">2. LIME (Local Interpretable Model-Agnostic Explanations)</h3>
+
+<p>LIME explains individual predictions by constructing a simplified model that approximates the behavior of a complex model around a particular observation.</p>
+
+<p>In credit risk analysis, LIME can help explain why a borrower or company receives a high predicted probability of default.</p>
+
+<p>However, local explanations may be sensitive to perturbation sampling and the configuration of the explanatory model.</p>
+
+<p>Reference: <a href="https://doi.org/10.1145/2939672.2939778">Ribeiro, Singh, and Guestrin (2016)</a>.</p>
+
+<h3 id="3-partial-dependence-plot-pdp">3. Partial Dependence Plot (PDP)</h3>
+
+<p>Partial Dependence Plots illustrate changes in average model predictions when the value of a selected feature is varied.</p>
+
+<p>In financial research, PDP can help identify nonlinear relationships between interest rates, volatility, sovereign risk, and predicted stock returns.</p>
+
+<p>Interpretation requires caution when explanatory variables are strongly correlated.</p>
+
+<h3 id="4-accumulated-local-effects-ale">4. Accumulated Local Effects (ALE)</h3>
+
+<p>ALE estimates feature effects by accumulating local changes in model predictions across the distribution of a feature.</p>
+
+<p>Compared with PDP, ALE can reduce extrapolation problems arising from combinations of explanatory variables that are rarely observed in the actual data.</p>
+
+<p>This characteristic is particularly relevant in financial research, where technical indicators and macroeconomic variables frequently exhibit substantial correlations.</p>
+
+<p>Reference: <a href="https://doi.org/10.1111/rssb.12377">Apley and Zhu (2020)</a>.</p>
+
+<h2 id="applications-of-explainable-ai-in-finance">Applications of Explainable AI in Finance</h2>
+
+<h3 id="stock-return-and-price-prediction">Stock Return and Price Prediction</h3>
+
+<p>Explainable AI enables researchers to examine the indicators contributing to predictions of stock return direction and price movements.</p>
+
+<p>SHAP attribution can also help determine whether a predictive model relies more heavily on historical information, technical indicators, or aggregate market conditions.</p>
+
+<p>One application is the investigation of stock return direction prediction in Indonesian state-owned banks using XGBoost, SHAP attribution, and JKSE market sensitivity analysis.</p>
+
+<p><a href="https://doi.org/10.1109/ICIC71916.2026.11799048">Explainable XGBoost for Stock Return Direction Prediction in Indonesian State-Owned Banks: SHAP Attribution and JKSE Market Sensitivity</a>.</p>
+
+<h3 id="systemic-risk-measurement">Systemic Risk Measurement</h3>
+
+<p>In systemic risk analysis, XAI can help interpret the contributions of volatility, interbank correlations, market interconnectedness, and macroeconomic indicators to predicted financial distress.</p>
+
+<p>These methods can complement financial network analysis, connectedness measures, and econometric models.</p>
+
+<p>Nevertheless, predictive feature contributions do not independently establish the mechanisms through which financial risks propagate.</p>
+
+<h3 id="credit-risk-management">Credit Risk Management</h3>
+
+<p>Machine learning models can estimate default probabilities using borrower-specific financial characteristics.</p>
+
+<p>Explainable AI helps identify how leverage, liquidity, profitability, cash flows, and repayment history contribute to credit risk predictions.</p>
+
+<p>Such explanations can support model validation, auditing, and assessments of decision consistency.</p>
+
+<h3 id="commodity-price-forecasting">Commodity Price Forecasting</h3>
+
+<p>Gold, oil, and other commodity markets are influenced by interactions among economic and financial factors.</p>
+
+<p>Explainable AI can help interpret the contributions of technical indicators, volatility, exchange rates, and macroeconomic conditions to commodity price forecasts.</p>
+
+<p>It also provides a framework for examining changes in feature relevance across market regimes.</p>
+
+<h3 id="fraud-detection-and-financial-anomalies">Fraud Detection and Financial Anomalies</h3>
+
+<p>In fraud detection systems, XAI can help explain the transaction characteristics associated with anomaly classifications.</p>
+
+<p>These explanations can support financial investigations and reduce reliance on risk scores that are difficult to interpret.</p>
+
+<h2 id="a-framework-for-financial-model-evaluation">A Framework for Financial Model Evaluation</h2>
+
+<p>Machine learning research in finance should extend beyond conventional predictive performance metrics.</p>
+
+<p>A more comprehensive evaluation framework includes:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Dimension</th>
+      <th>Evaluation Method</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Predictive performance</td>
+      <td>Accuracy, F1-score, AUC, RMSE, MAE</td>
+    </tr>
+    <tr>
+      <td>Global interpretability</td>
+      <td>SHAP Beeswarm, Mean Absolute SHAP</td>
+    </tr>
+    <tr>
+      <td>Local interpretability</td>
+      <td>SHAP Waterfall, LIME</td>
+    </tr>
+    <tr>
+      <td>Nonlinear relationships</td>
+      <td>SHAP Dependence, PDP, ALE</td>
+    </tr>
+    <tr>
+      <td>Model stability</td>
+      <td>Rolling-window evaluation</td>
+    </tr>
+    <tr>
+      <td>Model robustness</td>
+      <td>Robustness and ablation studies</td>
+    </tr>
+    <tr>
+      <td>Predictive uncertainty</td>
+      <td>Conformal prediction</td>
+    </tr>
+    <tr>
+      <td>Temporal validation</td>
+      <td>Walk-forward validation</td>
+    </tr>
+    <tr>
+      <td>Economic relevance</td>
+      <td>Economic value and transaction costs</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>This framework helps distinguish models that achieve high statistical performance from those that also demonstrate stable interpretations and economic relevance.</p>
+
+<h2 id="evidence-and-scientific-foundations">Evidence and Scientific Foundations</h2>
+
+<p>Lundberg and Lee (2017) introduced SHAP as a unified framework for explaining individual predictions through feature attribution.</p>
+
+<p>Ribeiro et al. (2016) developed LIME to provide local explanations of complex model predictions.</p>
+
+<p>Apley and Zhu (2020) introduced ALE as a method for visualizing feature effects while reducing extrapolation problems associated with correlated predictors.</p>
+
+<p>Rudin (2019) argued that inherently interpretable models should be considered in high-stakes decision-making before relying on post-hoc explanations of black-box models.</p>
+
+<p>Within financial research, these contributions provide methodological foundations for predictive systems that consider accuracy, interpretability, stability, and accountability.</p>
+
+<h2 id="limitations-of-explainable-ai">Limitations of Explainable AI</h2>
+
+<p>Despite its potential benefits, XAI has several important limitations.</p>
+
+<p>First, feature attribution does not establish causality. A high SHAP value does not demonstrate that changes in a variable cause changes in stock prices.</p>
+
+<p>Second, correlations among explanatory variables can influence the allocation of feature contributions.</p>
+
+<p>Third, model explanations may change across market regimes, data distributions, and economic conditions.</p>
+
+<p>Fourth, plausible explanations do not guarantee that a model is free from data leakage, overfitting, or specification errors.</p>
+
+<p>Consequently, XAI should be accompanied by temporal validation, robustness testing, out-of-sample evaluation, and assessments of consistency with financial theory.</p>
+
+<h2 id="implications-for-financial-research">Implications for Financial Research</h2>
+
+<p>Explainable AI provides opportunities to integrate machine learning with financial theory and econometrics.</p>
+
+<p>Predictive models can identify complex patterns, while interpretability methods help researchers evaluate how these patterns are incorporated into model predictions.</p>
+
+<p>Potential research directions include:</p>
+
+<ul>
+  <li>Explainable machine learning for systemic risk.</li>
+  <li>Interpretable analysis of interbank risk spillovers.</li>
+  <li>Explainable AI for market volatility forecasting.</li>
+  <li>SHAP stability across financial market regimes.</li>
+  <li>Integration of XAI with GARCH and VAR models.</li>
+  <li>Explainable deep learning for financial time series.</li>
+  <li>Integration of XAI with conformal prediction.</li>
+  <li>Relationships between interpretability and economic value.</li>
+  <li>Development of auditable financial models.</li>
+  <li>Integration of interpretability with causal analysis.</li>
+</ul>
+
+<h2 id="conclusion">Conclusion</h2>
+
+<p>The future of artificial intelligence in finance depends not only on predictive accuracy but also on the ability to provide explanations that can be evaluated scientifically.</p>
+
+<p>Explainable AI offers analytical methods for understanding model behavior and improving the transparency of data-driven financial decisions.</p>
+
+<p>However, interpretability is not a substitute for statistical validation, economic theory, or causal identification. These elements should complement one another in the development of reliable financial models.</p>
+
+<h2 id="references">References</h2>
+
+<ol>
+  <li>
+    <p>Lundberg, S. M., and Lee, S. I. (2017). A Unified Approach to Interpreting Model Predictions. <em>Advances in Neural Information Processing Systems</em>, 30. <a href="https://arxiv.org/abs/1705.07874">Article</a>.</p>
+  </li>
+  <li>
+    <p>Ribeiro, M. T., Singh, S., and Guestrin, C. (2016). Why Should I Trust You? Explaining the Predictions of Any Classifier. <em>Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining</em>, 1135–1144. <a href="https://doi.org/10.1145/2939672.2939778">DOI</a>.</p>
+  </li>
+  <li>
+    <p>Apley, D. W., and Zhu, J. (2020). Visualizing the Effects of Predictor Variables in Black Box Supervised Learning Models. <em>Journal of the Royal Statistical Society: Series B</em>, 82(4), 1059–1086. <a href="https://doi.org/10.1111/rssb.12377">DOI</a>.</p>
+  </li>
+  <li>
+    <p>Rudin, C. (2019). Stop Explaining Black Box Machine Learning Models for High Stakes Decisions and Use Interpretable Models Instead. <em>Nature Machine Intelligence</em>, 1, 206–215. <a href="https://doi.org/10.1038/s42256-019-0048-x">DOI</a>.</p>
+  </li>
+</ol>]]></content><author><name>Nono Heryana</name></author><category term="Research" /><category term="Explainable AI" /><category term="Artificial Intelligence" /><category term="Machine Learning" /><category term="Computational Finance" /><category term="Financial Econometrics" /><category term="SHAP" /><category term="XGBoost" /><category term="Financial Risk" /><category term="Systemic Risk" /><category term="Financial Forecasting" /><summary type="html"><![CDATA[A machine learning model with high predictive accuracy does not necessarily produce accountable financial decisions. When a model predicts declining stock prices, increasing credit risk, or changing market volatility, the relevant question is not merely whether the prediction is accurate, but why the model produces that prediction. This question lies at the center of Explainable Artificial Intelligence (XAI) in finance. From Prediction to Interpretation Machine learning has expanded the analytical capabilities of financial research. Algorithms such as Random Forest, XGBoost, LightGBM, and Artificial Neural Networks can capture nonlinear relationships and complex interactions among economic and financial variables. However, increasing model complexity often makes it difficult to understand the mechanisms underlying individual predictions. This limitation is commonly described as the black-box problem. Explainable AI encompasses methods designed to help users understand model behavior, identify the variables contributing to predictions, and examine how these contributions change across different conditions. In finance, interpretability is particularly important because model-based decisions may have economic, regulatory, and institutional consequences. Explainable AI Methods 1. SHAP (SHapley Additive exPlanations) SHAP draws on Shapley values from cooperative game theory to allocate feature contributions to the difference between an individual prediction and a baseline model output. In stock return prediction, SHAP can be used to examine the contributions of variables such as: Historical returns. Market volatility. Trading volume. Moving averages. Relative Strength Index (RSI). Exchange rates. Interest rates. Credit Default Swaps (CDS). Jakarta Composite Index (JKSE). SHAP provides local explanations for individual observations and supports global interpretation through aggregated feature attributions. Reference: Lundberg and Lee (2017). 2. LIME (Local Interpretable Model-Agnostic Explanations) LIME explains individual predictions by constructing a simplified model that approximates the behavior of a complex model around a particular observation. In credit risk analysis, LIME can help explain why a borrower or company receives a high predicted probability of default. However, local explanations may be sensitive to perturbation sampling and the configuration of the explanatory model. Reference: Ribeiro, Singh, and Guestrin (2016). 3. Partial Dependence Plot (PDP) Partial Dependence Plots illustrate changes in average model predictions when the value of a selected feature is varied. In financial research, PDP can help identify nonlinear relationships between interest rates, volatility, sovereign risk, and predicted stock returns. Interpretation requires caution when explanatory variables are strongly correlated. 4. Accumulated Local Effects (ALE) ALE estimates feature effects by accumulating local changes in model predictions across the distribution of a feature. Compared with PDP, ALE can reduce extrapolation problems arising from combinations of explanatory variables that are rarely observed in the actual data. This characteristic is particularly relevant in financial research, where technical indicators and macroeconomic variables frequently exhibit substantial correlations. Reference: Apley and Zhu (2020). Applications of Explainable AI in Finance Stock Return and Price Prediction Explainable AI enables researchers to examine the indicators contributing to predictions of stock return direction and price movements. SHAP attribution can also help determine whether a predictive model relies more heavily on historical information, technical indicators, or aggregate market conditions. One application is the investigation of stock return direction prediction in Indonesian state-owned banks using XGBoost, SHAP attribution, and JKSE market sensitivity analysis. Explainable XGBoost for Stock Return Direction Prediction in Indonesian State-Owned Banks: SHAP Attribution and JKSE Market Sensitivity. Systemic Risk Measurement In systemic risk analysis, XAI can help interpret the contributions of volatility, interbank correlations, market interconnectedness, and macroeconomic indicators to predicted financial distress. These methods can complement financial network analysis, connectedness measures, and econometric models. Nevertheless, predictive feature contributions do not independently establish the mechanisms through which financial risks propagate. Credit Risk Management Machine learning models can estimate default probabilities using borrower-specific financial characteristics. Explainable AI helps identify how leverage, liquidity, profitability, cash flows, and repayment history contribute to credit risk predictions. Such explanations can support model validation, auditing, and assessments of decision consistency. Commodity Price Forecasting Gold, oil, and other commodity markets are influenced by interactions among economic and financial factors. Explainable AI can help interpret the contributions of technical indicators, volatility, exchange rates, and macroeconomic conditions to commodity price forecasts. It also provides a framework for examining changes in feature relevance across market regimes. Fraud Detection and Financial Anomalies In fraud detection systems, XAI can help explain the transaction characteristics associated with anomaly classifications. These explanations can support financial investigations and reduce reliance on risk scores that are difficult to interpret. A Framework for Financial Model Evaluation Machine learning research in finance should extend beyond conventional predictive performance metrics. A more comprehensive evaluation framework includes: Dimension Evaluation Method Predictive performance Accuracy, F1-score, AUC, RMSE, MAE Global interpretability SHAP Beeswarm, Mean Absolute SHAP Local interpretability SHAP Waterfall, LIME Nonlinear relationships SHAP Dependence, PDP, ALE Model stability Rolling-window evaluation Model robustness Robustness and ablation studies Predictive uncertainty Conformal prediction Temporal validation Walk-forward validation Economic relevance Economic value and transaction costs This framework helps distinguish models that achieve high statistical performance from those that also demonstrate stable interpretations and economic relevance. Evidence and Scientific Foundations Lundberg and Lee (2017) introduced SHAP as a unified framework for explaining individual predictions through feature attribution. Ribeiro et al. (2016) developed LIME to provide local explanations of complex model predictions. Apley and Zhu (2020) introduced ALE as a method for visualizing feature effects while reducing extrapolation problems associated with correlated predictors. Rudin (2019) argued that inherently interpretable models should be considered in high-stakes decision-making before relying on post-hoc explanations of black-box models. Within financial research, these contributions provide methodological foundations for predictive systems that consider accuracy, interpretability, stability, and accountability. Limitations of Explainable AI Despite its potential benefits, XAI has several important limitations. First, feature attribution does not establish causality. A high SHAP value does not demonstrate that changes in a variable cause changes in stock prices. Second, correlations among explanatory variables can influence the allocation of feature contributions. Third, model explanations may change across market regimes, data distributions, and economic conditions. Fourth, plausible explanations do not guarantee that a model is free from data leakage, overfitting, or specification errors. Consequently, XAI should be accompanied by temporal validation, robustness testing, out-of-sample evaluation, and assessments of consistency with financial theory. Implications for Financial Research Explainable AI provides opportunities to integrate machine learning with financial theory and econometrics. Predictive models can identify complex patterns, while interpretability methods help researchers evaluate how these patterns are incorporated into model predictions. Potential research directions include: Explainable machine learning for systemic risk. Interpretable analysis of interbank risk spillovers. Explainable AI for market volatility forecasting. SHAP stability across financial market regimes. Integration of XAI with GARCH and VAR models. Explainable deep learning for financial time series. Integration of XAI with conformal prediction. Relationships between interpretability and economic value. Development of auditable financial models. Integration of interpretability with causal analysis. Conclusion The future of artificial intelligence in finance depends not only on predictive accuracy but also on the ability to provide explanations that can be evaluated scientifically. Explainable AI offers analytical methods for understanding model behavior and improving the transparency of data-driven financial decisions. However, interpretability is not a substitute for statistical validation, economic theory, or causal identification. These elements should complement one another in the development of reliable financial models. References Lundberg, S. M., and Lee, S. I. (2017). A Unified Approach to Interpreting Model Predictions. Advances in Neural Information Processing Systems, 30. Article. Ribeiro, M. T., Singh, S., and Guestrin, C. (2016). Why Should I Trust You? Explaining the Predictions of Any Classifier. Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 1135–1144. DOI. Apley, D. W., and Zhu, J. (2020). Visualizing the Effects of Predictor Variables in Black Box Supervised Learning Models. Journal of the Royal Statistical Society: Series B, 82(4), 1059–1086. DOI. Rudin, C. (2019). Stop Explaining Black Box Machine Learning Models for High Stakes Decisions and Use Interpretable Models Instead. Nature Machine Intelligence, 1, 206–215. DOI.]]></summary></entry><entry xml:lang="en"><title type="html">How to read this bibliography</title><link href="https://nono.my.id/blog/reading-the-catalog/" rel="alternate" type="text/html" title="How to read this bibliography" /><published>2026-12-31T00:00:00+07:00</published><updated>2026-12-31T00:00:00+07:00</updated><id>https://nono.my.id/blog/reading-the-catalog</id><content type="html" xml:base="https://nono.my.id/blog/reading-the-catalog/"><![CDATA[<p>The catalog brings together selected publications across finance, machine learning and information systems. A record represents one work, even when several authors or topics are attached to it.</p>
+
+<h2 id="following-the-evidence">Following the evidence</h2>
+
+<p>Use the publisher or DOI link to check the original publication. A summary is an editorial description. BibTeX downloads preserve the submitted entry, including any capitalization braces.</p>
+
+<h2 id="interpreting-the-maps">Interpreting the maps</h2>
+
+<p>A link between authors indicates that both names occur on a publication in the catalog. Repeated collaborations make that link thicker. A missing link says nothing about collaboration outside this selection.</p>]]></content><author><name></name></author><category term="Open science" /><summary type="html"><![CDATA[The catalog brings together selected publications across finance, machine learning and information systems. A record represents one work, even when several authors or topics are attached to it.]]></summary></entry></feed>

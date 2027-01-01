@@ -1,0 +1,321 @@
+<!doctype html>
+
+<html  lang="id" data-appearance="system" data-root="/" data-home="/id/">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>const root=document.documentElement;root.classList.add('js');try{root.dataset.appearance=localStorage.getItem('appearance')||root.dataset.appearance}catch{}</script>
+
+
+
+
+
+<title>ANALISIS SENTIMEN ULASAN PENGGUNA APLIKASI SAMSAT DIGIITAL NASIONAL (SIGNAL) DENGAN MENGGUNAKAN METODE NAÏVE BAYES CLASSIFIER | Nono Heryana</title>
+<meta name="description" content="Artikel berfokus pada analisis sentimen ulasan pengguna SIGNAL dengan Naive Bayes.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://nono.my.id/id/publications/rahman2024analisis/">
+<link rel="alternate" hreflang="en" href="https://nono.my.id/publications/rahman2024analisis/"><link rel="alternate" hreflang="id" href="https://nono.my.id/id/publications/rahman2024analisis/">
+<meta property="og:type" content="website"><meta property="og:title" content="ANALISIS SENTIMEN ULASAN PENGGUNA APLIKASI SAMSAT DIGIITAL NASIONAL (SIGNAL) DENGAN MENGGUNAKAN METODE NAÏVE BAYES CLASSIFIER | Nono Heryana"><meta property="og:description" content="Artikel berfokus pada analisis sentimen ulasan pengguna SIGNAL dengan Naive Bayes."><meta property="og:url" content="https://nono.my.id/id/publications/rahman2024analisis/"><meta property="og:image" content="https://nono.my.id/assets/images/preview.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/icons/favicon.png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml">
+
+<meta name="citation_author" content="Imam Fathur Rahman"><meta name="citation_author" content="Anisa Nur Hasanah"><meta name="citation_author" content="Nono Heryana">
+<meta name="citation_title" content="ANALISIS SENTIMEN ULASAN PENGGUNA APLIKASI SAMSAT DIGIITAL NASIONAL (SIGNAL) DENGAN MENGGUNAKAN METODE NAÏVE BAYES CLASSIFIER"><meta name="citation_doi" content="10.23960/jitet.v12i2.4073"><meta name="citation_publication_date" content="2024"><meta name="citation_journal_title" content="Jurnal Informatika dan Teknik Elektro Terapan"><meta name="citation_volume" content="12"><meta name="citation_issue" content="2"><meta name="citation_publisher" content="Lembaga Penelitian dan Pengabdian kepada Masyarakat Universitas Lampung"><meta name="citation_issn" content="2830-7062; 2303-0577">
+<meta name="citation_pdf_url" content="https://journal.eng.unila.ac.id/index.php/jitet/article/viewFile/4073/1679">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","name":"ANALISIS SENTIMEN ULASAN PENGGUNA APLIKASI SAMSAT DIGIITAL NASIONAL (SIGNAL) DENGAN MENGGUNAKAN METODE NAÏVE BAYES CLASSIFIER","description":"Artikel berfokus pada analisis sentimen ulasan pengguna SIGNAL dengan Naive Bayes.","url":"https://nono.my.id/id/publications/rahman2024analisis/","author":[{"@type":"Person","name":"Imam Fathur Rahman"},{"@type":"Person","name":"Anisa Nur Hasanah"},{"@type":"Person","name":"Nono Heryana"}],"identifier":"10.23960/jitet.v12i2.4073","datePublished":"2024"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://nono.my.id/id/"},{"@type":"ListItem","position":2,"name":"ANALISIS SENTIMEN ULASAN PENGGUNA APLIKASI SAMSAT DIGIITAL NASIONAL (SIGNAL) DENGAN MENGGUNAKAN METODE NAÏVE BAYES CLASSIFIER","item":"https://nono.my.id/id/publications/rahman2024analisis/"}]}</script>
+
+<link rel="stylesheet" href="/assets/css/main.css">
+
+<script type="module" src="/assets/js/core/main.js"></script>
+</head>
+<body><svg width="0" height="0" aria-hidden="true" style="position:absolute"><symbol id="ArrowUpRight" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol><symbol id="ArrowRight" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="ArrowDown" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol><symbol id="Download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol><symbol id="FileText" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol><symbol id="Search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol><symbol id="Sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol><symbol id="Moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol><symbol id="Monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol><symbol id="Globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol><symbol id="ChevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="Menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol><symbol id="X" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="Landmark" viewBox="0 0 24 24"><path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></symbol><symbol id="MapPin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="Orbit" viewBox="0 0 24 24"><path d="M20.341 6.484A10 10 0 0 1 10.266 21.85"/><path d="M3.659 17.516A10 10 0 0 1 13.74 2.152"/><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/></symbol><symbol id="BookOpen" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol><symbol id="Layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></symbol><symbol id="CodeXml" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></symbol><symbol id="GraduationCap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol><symbol id="Database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></symbol><symbol id="NotebookPen" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></symbol><symbol id="Copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol><symbol id="Filter" viewBox="0 0 24 24"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></symbol><symbol id="Printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol><symbol id="Plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol><symbol id="Minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="RotateCcw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="Mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol><symbol id="Link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol><symbol id="Rss" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></symbol><symbol id="Network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></symbol><symbol id="Boxes" viewBox="0 0 24 24"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"/><path d="m7 16.5-4.74-2.85"/><path d="m7 16.5 5-3"/><path d="M7 16.5v5.17"/><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"/><path d="m17 16.5-5-3"/><path d="m17 16.5 4.74-2.85"/><path d="M17 16.5v5.17"/><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"/><path d="M12 8 7.26 5.15"/><path d="m12 8 4.74-2.85"/><path d="M12 13.5V8"/></symbol><symbol id="Users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></symbol></svg><a class="skip" href="#main">Langsung ke konten</a>
+<header><div class="wrap bar"><a class="brand" href="/id/" aria-label="Beranda">NONO<span>.</span></a>
+
+<nav id="navigation" aria-label="Menu">
+
+<a href="/id/research/" >Penelitian</a>
+
+<a href="/id/publications/" aria-current="page">Publikasi</a>
+
+<a href="/id/books/" >Buku</a>
+
+<a href="/id/projects/" >Proyek</a>
+
+<a href="/id/lab/" >Lab</a>
+
+<a href="/id/blog/" >Blog</a>
+
+<details class="drop"><summary>Pustaka <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ChevronDown"/></svg>
+</summary><div class="dropdown"><a href="/id/about/" >Profil</a><a href="/id/teaching/" >Pengajaran</a><a href="/id/open-science/" >Sains Terbuka</a><a href="/id/datasets/" >Kumpulan Data</a><a href="/id/software/" >Perangkat Lunak</a><a href="/id/intelligence/" >Analisis Penelitian</a><a href="/id/observatory/" >Observatorium</a><a href="/id/notes/" >Catatan Penelitian</a><a href="/id/prompts/" >Pustaka Prompt</a><a href="/id/talks/" >Presentasi</a><a href="/id/contact/" >Kontak</a></div></details>
+
+
+<a href="/id/cv/" >CV</a>
+</nav>
+<div class="utilities">
+<button data-find aria-label="Cari" aria-keyshortcuts="Control+k Meta+k"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#Search"/></svg>
+</button>
+<button data-mode aria-label="Tampilan"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#Sun"/></svg>
+<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#Moon"/></svg>
+</button><span id="appearance-status" role="status" hidden></span>
+<details class="language"><summary aria-label="Language / Bahasa">ID <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ChevronDown"/></svg>
+</summary><div class="dropdown"><a href="/publications/rahman2024analisis/" lang="en">English</a><a href="/id/publications/rahman2024analisis/" lang="id">Indonesia</a></div></details>
+<button id="burger" aria-expanded="false" aria-controls="navigation" aria-label="Menu"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#Menu"/></svg>
+</button></div>
+</div></header>
+
+<main id="main" class="wrap" data-section="publications" data-layout="publication">
+
+
+
+
+
+<div class="crumbs meta">
+  <a href="/id/">Beranda</a> /
+  <a href="/id/publications/">Publikasi</a>
+</div>
+
+<div class="detail record">
+  
+<article class="paper" data-key="rahman2024analisis">
+  
+  <div class="meta">2024 · Artikel jurnal</div>
+  <h1>ANALISIS SENTIMEN ULASAN PENGGUNA APLIKASI SAMSAT DIGIITAL NASIONAL (SIGNAL) DENGAN MENGGUNAKAN METODE NAÏVE BAYES CLASSIFIER</h1>
+  <p class="authors">Imam Fathur Rahman, Anisa Nur Hasanah, <strong>Nono Heryana</strong></p>
+  
+  
+    <p><em>Jurnal Informatika dan Teknik Elektro Terapan</em> 12 (2)</p>
+  
+  <a class="doi" href="https://doi.org/10.23960/jitet.v12i2.4073">DOI 10.23960/jitet.v12i2.4073</a>
+  
+    
+
+  
+  
+    <h2>Deskripsi</h2><p>Artikel berfokus pada analisis sentimen ulasan pengguna SIGNAL dengan Naive Bayes.</p>
+  
+
+  
+  
+    <h2>Abstrak</h2><p>Penelitian menerapkan Naive Bayes pada ulasan pengguna aplikasi SIGNAL untuk mengkaji persepsi positif dan negatif serta mengidentifikasi peluang perbaikan.</p>
+  
+
+
+    <p class="meta">Indonesian  SINTA 5 (journal profile at lookup; historical accreditation for article year not established) </p>
+    <p class="tags">Natural Language Processing · Digital Services</p>
+  
+  <div class="actions">
+    
+    
+
+
+  
+  
+  
+  
+  <a href="https://journal.eng.unila.ac.id/index.php/jitet/article/view/4073">Penerbit ↗</a>
+
+  
+  
+  
+  
+  <a href="https://journal.eng.unila.ac.id/index.php/jitet/article/viewFile/4073/1679">PDF ↗</a>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+    <button data-cite="rahman2024analisis">Sitasi</button><button data-bib="rahman2024analisis">BibTeX</button>
+  </div>
+  
+    
+
+
+
+
+<dl class="facts"><div><dt>Catatan</dt><dd>
+      
+      
+        
+        Bilingual abstract fields contain an authored concise synopsis based on available source abstract or article description, not a verbatim or complete translation. Keywords are editorial subject tags, not author keywords. Scopus article-level record not verified. Sources: Crossref: https://doi.org/10.23960/jitet.v12i2.4073 | SINTA: https://sinta.kemdiktisaintek.go.id/journals/profile/10124 PDF access check: Access check failed: HTTP Error 403: Forbidden.
+      
+    </dd></div>
+    
+  
+    
+    
+    
+    
+    
+    
+  
+    
+    
+    
+    
+    
+    
+    <div><dt>ISSN</dt><dd>
+      
+      
+        
+        2830-7062; 2303-0577
+      
+    </dd></div></dl>
+
+
+
+
+    <details><summary>BibTeX <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ChevronDown"/></svg>
+</summary><pre>@article{rahman2024analisis,
+  published = {true},
+  title = {ANALISIS SENTIMEN ULASAN PENGGUNA APLIKASI SAMSAT DIGIITAL NASIONAL (SIGNAL) DENGAN MENGGUNAKAN METODE NAÏVE BAYES CLASSIFIER},
+  author = {Rahman, Imam Fathur and Hasanah, Anisa Nur and Heryana, Nono},
+  year = {2024},
+  month = {April},
+  journal = {Jurnal Informatika dan Teknik Elektro Terapan},
+  volume = {12},
+  number = {2},
+  pages = {},
+  issn = {2830-7062; 2303-0577},
+  publisher = {Lembaga Penelitian dan Pengabdian kepada Masyarakat Universitas Lampung},
+  indexing = {SINTA 5 (journal profile at lookup; historical accreditation for article year not established)},
+  quartile = {},
+  doi = {10.23960/jitet.v12i2.4073},
+  url = {https://journal.eng.unila.ac.id/index.php/jitet/article/view/4073},
+  pdf = {https://journal.eng.unila.ac.id/index.php/jitet/article/viewFile/4073/1679},
+  code = {},
+  dataset = {},
+  supplementary = {},
+  project_url = {},
+  cover = {},
+  description = {Article focused on naive Bayes sentiment analysis of SIGNAL application user reviews.},
+  abstract = {The study applies Naive Bayes to user reviews of the SIGNAL vehicle-tax application to investigate positive and negative perceptions and identify potential improvements.},
+  description_id = {Artikel berfokus pada analisis sentimen ulasan pengguna SIGNAL dengan Naive Bayes.},
+  abstract_id = {Penelitian menerapkan Naive Bayes pada ulasan pengguna aplikasi SIGNAL untuk mengkaji persepsi positif dan negatif serta mengidentifikasi peluang perbaikan.},
+  summary = {The study applies Naive Bayes to user reviews of the SIGNAL vehicle-tax application to investigate positive and negative perceptions and identify potential improvements.},
+  summary_id = {Penelitian menerapkan Naive Bayes pada ulasan pengguna aplikasi SIGNAL untuk mengkaji persepsi positif dan negatif serta mengidentifikasi peluang perbaikan.},
+  keywords = {Natural Language Processing; Digital Services},
+  research_area = {Natural Language Processing; Digital Services},
+  language = {Indonesian},
+  license = {},
+  note = {Bilingual abstract fields contain an authored concise synopsis based on available source abstract or article description, not a verbatim or complete translation. Keywords are editorial subject tags, not author keywords. Scopus article-level record not verified. Sources: Crossref: https://doi.org/10.23960/jitet.v12i2.4073 | SINTA: https://sinta.kemdiktisaintek.go.id/journals/profile/10124 PDF access check: Access check failed: HTTP Error 403: Forbidden.},
+  editor = {},
+  isbn = {},
+  edition = {},
+  series = {},
+  chapter = {},
+  address = {},
+  organization = {},
+  school = {},
+  institution = {},
+  version = {},
+  format = {},
+  preview = {},
+  purchase = {},
+  contents = {},
+  contents_id = {},
+  slides = {},
+  poster = {},
+  video = {},
+  repository = {},
+  documentation = {},
+  demo = {},
+  download = {},
+  eprint = {},
+  archiveprefix = {},
+  selected = {false}
+}</pre></details>
+  
+</article>
+
+  
+    <div class="subject-links">
+      
+        <a class="text-link" href="/id/publications/?area=Natural+Language+Processing">Natural Language Processing ↗</a>
+      
+        <a class="text-link" href="/id/publications/?area=Digital+Services">Digital Services ↗</a>
+      
+    </div>
+  
+  
+
+
+
+
+
+  <h2>Bacaan terkait</h2>
+  <div class="reading-list">
+  
+  <a href="/id/publications/fazri2026aspect/">
+    <span class="entry-date">2026</span>
+    <div><h3>ASPECT BASED SENTIMENT ANALYSIS TERHADAP PERTAMINA PADA PLATFORM X MENGGUNAKAN INDOBERTWEET</h3><p>Jurnal TIMES</p></div>
+    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ArrowUpRight"/></svg>
+
+  </a>
+  
+  <a href="/id/publications/heryana2026perbandingan/">
+    <span class="entry-date">2026</span>
+    <div><h3>PERBANDINGAN KINERJA MODEL BILSTM DAN INDOBERT DALAM MENDETEKSI BERITA HOAKS PADA MEDIA ONLINE DI INDONESIA</h3><p>Jurnal Informatika dan Teknik Elektro Terapan</p></div>
+    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ArrowUpRight"/></svg>
+
+  </a>
+  
+  <a href="/id/publications/heriyanto2026analisis/">
+    <span class="entry-date">2026</span>
+    <div><h3>Analisis Sentimen Masyarakat terhadap Isu Redenominasi Rupiah pada Platform YouTube Menggunakan Algoritma Na\&quot;\ive Bayes</h3><p>KOMPUTEK</p></div>
+    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ArrowUpRight"/></svg>
+
+  </a>
+  
+</div>
+
+
+
+</div>
+</main>
+<footer class="wrap"><div><a class="brand" href="/id/" aria-label="Beranda">NONO<span>.</span></a>
+<p>© 2027 Nono Heryana<br>Universitas Singaperbangsa Karawang</p></div><div><div class="social"><a href="https://scholar.google.com/citations?user=OkLdAMQAAAAJ">
+<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M0 9 12 0l12 9-12 8z"/><circle cx="12" cy="16" r="7" stroke="var(--bg)" stroke-width="1.5"/>
+</svg>
+Google Scholar<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ArrowUpRight"/></svg>
+</a><a href="https://orcid.org/0000-0003-4969-9353">
+<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path fill="none" stroke="var(--bg)" stroke-width="1.8" d="M7 9v9M7 6v1M11 8h2a5 5 0 0 1 0 10h-2z"/>
+</svg>
+ORCID<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ArrowUpRight"/></svg>
+</a><a href="https://www.scopus.com/authid/detail.uri?authorId=57219583852">
+<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect width="22" height="22" x="1" y="1" rx="4"/><text x="3" y="17" fill="var(--bg)" font-size="14" font-family="Arial" font-weight="bold">Sc</text>
+</svg>
+Scopus<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ArrowUpRight"/></svg>
+</a><a href="https://sinta.kemdiktisaintek.go.id/authors/profile/5975047">
+<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="m12 1 10 5v12l-10 5L2 18V6z"/><path d="m7 14 5 3 5-3-10-5 5-3 5 3" fill="none" stroke="var(--bg)" stroke-width="1.8"/></svg>
+SINTA<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ArrowUpRight"/></svg>
+</a></div>
+<p><a href="/id/contact/">Kontak</a> · <a href="/feed.xml">RSS</a> · <a href="/sitemap.xml">Sitemap</a></p></div></footer>
+<dialog id="finder" aria-label="Cari di portofolio"><form method="dialog"><label><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#Search"/></svg>
+<input type="search" autofocus placeholder="Cari di portofolio" aria-label="Cari"></label><button aria-label="Tutup"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#X"/></svg>
+</button></form><div class="matches" aria-live="polite"></div></dialog>
+<script type="application/json" id="strings">{"portfolio":"Portofolio akademik","explore":"Jelajahi penelitian","viewcv":"Lihat CV","fullcv":"Daftar Riwayat Hidup","shortcv":"CV ringkas","longcv":"CV lengkap","selectedpub":"Publikasi pilihan","date":"Tanggal","menu":"Menu","close":"Tutup","search":"Cari","choose":"Pilih item untuk melihat publikasinya.","find":"Cari di portofolio","recent":"Pencarian terakhir","nothing":"Tidak ada hasil.","empty":"Belum ada entri publik.","skip":"Langsung ke konten","system":"Sistem","dark":"Gelap","light":"Terang","mode":"Tampilan","back":"Kembali ke beranda","overview":"Ikhtisar","selected":"Penelitian pilihan","recentpub":"Publikasi terbaru","work":"Proyek pilihan","timeline":"Linimasa akademik","collab":"Kontak & kerja sama","see":"Lihat semua","catalog":"Entri katalog","latest":"Terbaru","article":"Artikel jurnal","conference":"Makalah konferensi","book":"Buku","prev_book":"Buku sebelumnya","next_book":"Buku berikutnya","chapter":"Bab buku","other":"Lainnya","type":"Jenis","year":"Tahun","venue":"Media publikasi","area":"Bidang penelitian","status":"Status","completed":"Selesai","ongoing":"Berlangsung","published":"Terbit","filters":"Filter","all":"Semua","featured":"Pilihan saja","reset":"Atur ulang","sort":"Urutkan","newest":"Terbaru","oldest":"Terlama","alpha":"Judul A–Z","results":"hasil","query":"Judul, penulis, kata kunci atau DOI","more":"Muat lagi","abstract":"Abstrak","description":"Deskripsi","preprint":"Pracetak","project_url":"Proyek","source_link":"Sumber","from_catalog":"Dari katalog publikasi","summary":"Ringkasan","publisher":"Penerbit","cite":"Sitasi","copy":"Salin","copied":"Tersalin","manual":"Pilih dan salin teks","download":"Unduh","format":"Format","plain":"Teks biasa","code":"Kode","dataset":"Data","supplementary":"Lampiran","related":"Karya terkait","print":"Cetak / Simpan PDF","interests":"Minat penelitian","more_areas":"Topik penelitian lainnya","experience":"Jabatan akademik","education":"Pendidikan","academic_service":"Pengabdian akademik","awards":"Penghargaan","certifications":"Sertifikasi","memberships":"Keanggotaan","people":"Kontributor","profiles":"Profil akademik","coauthors":"Rekan penulis","topics":"Peta topik","show_all":"Tampilkan semua","coauthor_note":"Kolaborator diurutkan berdasarkan jumlah publikasi bersama.","topic_note":"Topik diurutkan berdasarkan frekuensi dalam katalog publikasi ini.","shared":"Entri bersama","annual":"Publikasi per tahun","derived":"Semua hitungan berasal dari katalog ini. Pilih kolaborator atau topik untuk melihat publikasi terkait.","zoom":"Perbesar","category":"Kategori","updated":"Diperbarui","contents":"Isi","backlinks":"Ditautkan dari","prompt":"Salin prompt","usage":"Penggunaan","example":"Contoh","teaching_note":"Bacaan dari katalog publikasi","data_note":"Belum ada data penelitian publik.","missing":"Alamat ini tidak tersedia.","failed":"Tidak tersedia. Silakan coba lagi.","illustration":"Ilustrasi konseptual","yearnote":"Tahun terbit","terms":"Kata kunci","profile":"Profil akademik","public":"Bibliografi terbuka","guide":"Metode & dokumentasi","types":"Jenis publikasi","areas":"Bidang penelitian","venues":"Media publikasi","team":"Tim","browse":"Telusuri","unspecified":"Tanpa tahun","published_studies":"Studi yang telah terbit","no_projects":"Belum ada proyek yang dipublikasikan.","no_software":"Belum ada perangkat lunak yang dirilis.","no_talks":"Belum ada agenda presentasi.","explore_more":"Bacaan terkait","book_details":"Detail buku","author":"Penulis","frequent_authors":"Rekan penulis","shared_works":"Publikasi bersama","see_network":"Jelajahi jejaring","all_publications":"Semua publikasi","field_finance":"Keuangan komputasional","field_learning":"Pembelajaran mesin","field_systems":"Sistem informasi","read_post":"Baca tulisan","post_archive":"Tulisan terdahulu","back_blog":"Semua tulisan","author_label":"Ditulis oleh","minute":"menit baca","other_books":"Buku lainnya","related_notes":"Catatan terkait","resources":"Sumber daya","keywords":"Kata kunci","availability":"Akses dan penggunaan","home":"Beranda","research":"Penelitian","publications":"Publikasi","books":"Buku","projects":"Proyek","lab":"Lab","articles":"Blog","library":"Pustaka","cv":"CV","about":"Profil","teaching":"Pengajaran","open-science":"Sains Terbuka","datasets":"Kumpulan Data","software":"Perangkat Lunak","intelligence":"Analisis Penelitian","observatory":"Observatorium","notes":"Catatan Penelitian","prompts":"Pustaka Prompt","talks":"Presentasi","contact":"Kontak","error":"Halaman tidak ditemukan"}</script>
+</body></html>

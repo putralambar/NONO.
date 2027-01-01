@@ -1,4 +1,3 @@
-
 ---
 published: true
 title: "Sistem Informasi Manajemen"
@@ -20,7 +19,7 @@ syllabus:
 platform:
 materials:
   - title: "Buku Ajar Sistem Informasi Manajemen"
-    url: "[https://drive.google.com/open?id=1DOX85QpidRow2XhwcQ0e0vpT1-rFNufK&usp=drive_fs]"
+    url: "https://drive.google.com/open?id=1DOX85QpidRow2XhwcQ0e0vpT1-rFNufK&usp=drive_fs"
 assignments:
   - "Analisis komponen dan kualitas sistem informasi manajemen."
   - "Analisis kebutuhan informasi organisasi."
