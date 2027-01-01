@@ -36,12 +36,34 @@ caption{text-align:left;font-size:20px;font-weight:bold;margin:20px 0}
 td,th{border-bottom:1px solid var(--border);padding:8px 4px;font-weight:400}
 .stats td{text-align:right}
 meter{width:65%;accent-color:var(--accent)}
-[data-net] .actions{margin:20px 0}
-[data-net] input,[data-net] select{flex:1}
+[data-net]{margin-top:clamp(48px,7vw,88px)}
+[data-net] h2{margin:0 0 10px}
+[data-net] .viz-note{margin-bottom:20px;font-size:15px}
+[data-net] .actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.7fr) auto;gap:12px;margin:20px 0}
+[data-net] .field{min-height:44px;padding:0 12px;border:1px solid var(--border);border-radius:7px;background:var(--surface)}
+[data-net] input,[data-net] select{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--border);border-radius:7px;background:var(--surface)}
+[data-net] .field input{min-height:40px;padding:0;border:0}
+[data-net] .actions button{min-height:44px;padding:0 14px;border:1px solid var(--border);border-radius:7px;background:var(--surface)}
+[data-net] .actions button:hover{border-color:var(--accent);color:var(--accent)}
 .canvas,figure svg{background:var(--surface);border-radius:8px}
-.canvas svg{display:block;touch-action:none;cursor:grab}
-.canvas circle,.canvas text{cursor:pointer}
-.selection{padding:24px 0}
+[data-net] .canvas{min-height:180px;padding:20px;border:1px solid var(--border);border-radius:12px}
+.viz-bars{display:grid;gap:3px}
+.viz-bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,28%) 3ch;align-items:center;gap:14px;width:100%;min-height:42px;padding:7px 10px;text-align:left;border-radius:6px}
+.viz-bar:hover,.viz-bar[aria-pressed=true]{background:var(--panel);color:var(--ink)}
+.viz-name{overflow-wrap:anywhere;line-height:1.35}
+.viz-track{height:7px;overflow:hidden;border-radius:999px;background:var(--panel)}
+.viz-fill{display:block;height:100%;border-radius:inherit;background:var(--accent)}
+.viz-count,.topic-count{color:var(--sub);font-size:13px;font-variant-numeric:tabular-nums;text-align:right}
+.topic-cloud{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;padding:4px}
+.topic-chip{display:inline-flex;align-items:baseline;justify-content:center;gap:8px;max-width:100%;min-height:42px;padding:7px 12px;border:1px solid var(--border);border-radius:999px;background:var(--panel);line-height:1.25;transition:transform .15s,background .15s}
+.topic-chip:hover,.topic-chip[aria-pressed=true]{transform:translateY(-1px);border-color:var(--accent);background:var(--surface);color:var(--accent)}
+.topic-name{font-size:var(--topic-size);overflow-wrap:anywhere}
+.viz-empty,.viz-hint{color:var(--sub);font-size:14px}
+.selection{margin-top:16px;padding:20px 24px;border-left:3px solid var(--accent);border-radius:0 8px 8px 0;background:var(--surface)}
+.selection h3{margin:0 0 12px;font-size:20px;letter-spacing:-.02em}
+.selection-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0 24px}
+.selection .line{padding:10px 0;border-bottom:1px solid var(--border);font-size:14px;line-height:1.4}
+[data-net] details{margin-top:16px}
 @media(min-width:880px){.stats{grid-template-columns:1fr 1fr}.paper h3{max-width:76ch}}
 @media(min-width:720px) and (max-width:999px){
  .portrait{height:auto;aspect-ratio:1;margin-left:-32%;width:140%}
@@ -50,7 +72,7 @@ meter{width:65%;accent-color:var(--accent)}
  .intro h1{font-size:6.55vw}
  .bento .tile:nth-child(5){grid-column:1/-1}
 }
-@media(max-width:719px){.intro h1{font-size:12.3vw}.tile{padding:20px}.heading{align-items:start}.heading span{display:block;margin-bottom:6px}.field{min-width:100%}.mini{gap:6px}.filters{position:static}}
+@media(max-width:719px){.intro h1{font-size:12.3vw}.tile{padding:20px}.heading{align-items:start}.heading span{display:block;margin-bottom:6px}.field{min-width:100%}.mini{gap:6px}.filters{position:static}[data-net] .actions{grid-template-columns:1fr}[data-net] .canvas{padding:12px}.viz-bar{grid-template-columns:minmax(0,1fr) 64px 3ch;gap:8px;padding-inline:6px;font-size:14px}.selection{padding:16px}}
 @media print{
  :root{--ink:black!important;--bg:white!important;--sub:black!important;--accent:black!important;color-scheme:light!important}
  header,footer,button,.actions,.crumbs,.skip,.social,.interactive,.canvas{display:none!important}

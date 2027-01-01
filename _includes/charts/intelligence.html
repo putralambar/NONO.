@@ -9,10 +9,11 @@
 </tbody></table>{% endfor %}</div>{% endif %}
 {% assign networks = 'coauthors,topics' | split:',' %}
 {% for key in networks %}
-<section id="{{ key }}" data-net="{{ key }}"><h2>{{ t[key] }}</h2>
+<section id="{{ key }}" data-net="{{ key }}" {% if key == 'coauthors' %}data-person="{{ site.data.profile.name | escape }}"{% endif %}><h2>{{ t[key] }}</h2>
+<p class="viz-note">{% if key == 'coauthors' %}{{ t.coauthor_note }}{% else %}{{ t.topic_note }}{% endif %}</p>
 <div class="interactive actions"><label class="field">{% include global/icon.html i="Search" %}<input type="search" placeholder="{{ t.search }}" aria-label="{{ t.search }} {{ t[key] }}"></label>
-<select aria-label="{{ t[key] }}"></select><button aria-label="{{ t.zoom }} +" data-zoom="1.3">+</button><button aria-label="{{ t.zoom }} −" data-zoom="0.77">−</button><button data-reset>{{ t.reset }}</button></div>
-<div class="canvas"></div><div class="selection" aria-live="polite"></div>
+<select aria-label="{{ t[key] }}"></select><button data-reset>{{ t.reset }}</button></div>
+<div class="canvas" role="region" aria-label="{{ t[key] }}"></div><div class="selection" aria-live="polite"></div>
 <details><summary>{{ t.shared }} ↓</summary>
 {% for pair in site.data.generated.networks[key].nodes %}<div class="line"><strong>{{ pair[0] | escape }}</strong>{% for slug in pair[1] %} · <a href="{{ home }}publications/{{ slug }}/">{{ slug }}</a>{% endfor %}</div>{% endfor %}</details>
 </section>{% endfor %}

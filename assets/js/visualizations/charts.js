@@ -5,51 +5,78 @@ function svg(tag,props={}){
  return n
 }
 function graph(section,data,t){
- const {nodes,edges}=data[section.dataset.net]
- const keys=Object.keys(nodes)
+ const kind=section.dataset.net,{nodes,edges}=data[kind]
+ const keys=Object.keys(nodes),input=section.querySelector('input')
+ const select=section.querySelector('select'),canvas=section.querySelector('.canvas')
+ const info=section.querySelector('.selection'),focal=section.dataset.person
  if(!keys.length)return
- const input=section.querySelector('input'),select=section.querySelector('select'),info=section.querySelector('.selection')
- choices(select,keys)
- const map=svg('svg',{viewBox:'0 0 960 620','aria-hidden':true})
- const plane=svg('g')
- map.append(plane);section.querySelector('.canvas').append(map)
- let z=1,x=0,y=0,drag
- function transform(){plane.setAttribute('transform','translate('+(480+x)+' '+(310+y)+') scale('+z+')')}
- transform()
- const pos=new Map()
- keys.forEach((key,i)=>{
-   const a=(i-1)*2*Math.PI/Math.max(1,keys.length-1)
-   pos.set(key,i?[Math.cos(a)*270,Math.sin(a)*255]:[0,0])
- })
- function draw(){
-   const current=select.value
-   plane.replaceChildren();info.replaceChildren()
-   if(!current){info.append(el('p',t.nothing));return}
-   for(const {a,b,weight} of edges){
-     const [x1,y1]=pos.get(a),[x2,y2]=pos.get(b)
-     plane.append(svg('line',{x1,y1,x2,y2,stroke:[a,b].includes(current)?'var(--accent)':'var(--border)','stroke-width':weight*1.6}))
-   }
-   for(const [name,[cx,cy]] of pos){
-     const dot=svg('circle',{cx,cy,r:6+2*nodes[name].length,fill:name===current?'var(--accent)':'var(--ink)'})
-     const txt=svg('text',{x:cx+(cx===0?0:Math.sign(cx)*(12+nodes[name].length*2)),y:cy+(cx===0?-32:5),fill:'var(--ink)','text-anchor':cx===0?'middle':cx>0?'start':'end','font-size':13,stroke:'var(--surface)','stroke-width':5,'paint-order':'stroke','stroke-linejoin':'round'})
-     txt.textContent=name
-     for(const part of [dot,txt])part.onclick=()=>{select.replaceChildren();choices(select,keys);input.value='';select.value=name;draw()}
-     plane.append(dot,txt)
-   }
-   info.append(el('h3',current+' · '+nodes[current].length))
-   for(const slug of nodes[current]){
-     const a=el('a',data.titles[slug],'line')
-     a.href=document.documentElement.dataset.home+'publications/'+slug+'/'
-     info.append(a)
-   }
+ const ranked=kind==='coauthors'&&focal
+   ?edges.flatMap(({a,b,weight,records})=>a===focal?[[b,weight,records]]:b===focal?[[a,weight,records]]:[])
+     .map(([name,count,records])=>({name,count,records}))
+     .sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name))
+   :keys.map(name=>({name,count:nodes[name].length,records:nodes[name]}))
+ const options=kind==='coauthors'&&focal&&ranked.length?ranked.map(item=>item.name):keys
+ const emptyOption=()=>new Option(t.choose,'')
+ function updateChoices(){
+   const matches=options.filter(name=>normalize(name).includes(normalize(input.value)))
+   const selected=select.value
+   select.replaceChildren(emptyOption());choices(select,matches)
+   if(matches.includes(selected))select.value=selected
  }
- input.oninput=()=>{select.replaceChildren();choices(select,keys.filter(k=>normalize(k).includes(normalize(input.value))));draw()}
+ select.replaceChildren(emptyOption());choices(select,options);select.value=''
+ function selectName(name){input.value='';updateChoices();select.value=name;draw()}
+ function draw(){
+   const current=select.value,query=normalize(input.value)
+   const matches=ranked.filter(item=>normalize(item.name).includes(query))
+   const visible=matches.slice(0,kind==='topics'?48:14)
+   canvas.replaceChildren();info.replaceChildren()
+   if(kind==='topics'){
+     const cloud=el('div',null,'topic-cloud')
+     cloud.setAttribute('role','group');cloud.setAttribute('aria-label',t.topics)
+     const max=Math.max(1,...visible.map(item=>item.count))
+     for(const item of visible){
+       const button=el('button',null,'topic-chip')
+       button.type='button';button.setAttribute('aria-pressed',String(item.name===current))
+       button.setAttribute('aria-label',item.name+', '+item.count)
+       button.style.setProperty('--topic-size',(13+Math.round(8*Math.sqrt(item.count/max)))+'px')
+       button.append(el('span',item.name,'topic-name'),el('span',item.count,'topic-count'))
+       button.onclick=()=>selectName(item.name)
+       cloud.append(button)
+     }
+     canvas.append(cloud)
+   }else{
+     const bars=el('div',null,'viz-bars')
+     bars.setAttribute('role','group');bars.setAttribute('aria-label',t.coauthors)
+     const max=Math.max(1,...visible.map(item=>item.count))
+     for(const item of visible){
+       const button=el('button',null,'viz-bar')
+       button.type='button';button.setAttribute('aria-pressed',String(item.name===current))
+       button.setAttribute('aria-label',item.name+', '+item.count)
+       const track=el('span',null,'viz-track'),fill=el('span',null,'viz-fill')
+       fill.style.width=(100*item.count/max)+'%'
+       track.append(fill)
+       button.append(el('span',item.name,'viz-name'),track,el('span',item.count,'viz-count'))
+       button.onclick=()=>selectName(item.name)
+       bars.append(button)
+     }
+     canvas.append(bars)
+   }
+   if(!visible.length)canvas.append(el('p',t.nothing,'viz-empty'))
+   if(!current){info.append(el('p',t.choose,'viz-hint'));return}
+   const selected=ranked.find(item=>item.name===current)
+   const records=kind==='coauthors'&&selected?.records?.length?selected.records:nodes[current]
+   info.append(el('h3',current+' · '+records.length))
+   const list=el('div',null,'selection-list')
+   for(const slug of records){
+     const link=el('a',data.titles[slug]||slug,'line')
+     link.href=document.documentElement.dataset.home+'publications/'+slug+'/'
+     list.append(link)
+   }
+   info.append(list)
+ }
+ input.oninput=()=>{updateChoices();draw()}
  select.onchange=draw
- for(const b of section.querySelectorAll('[data-zoom]'))b.onclick=()=>{z=Math.max(.4,Math.min(6,z*Number(b.dataset.zoom)));transform()}
- section.querySelector('[data-reset]').onclick=()=>{z=1;x=y=0;input.value='';input.oninput();transform()}
- map.onpointerdown=e=>{drag=[e.clientX,e.clientY,x,y];e.target.setPointerCapture(e.pointerId)}
- map.onpointermove=e=>{if(drag){const scale=960/map.getBoundingClientRect().width;x=drag[2]+(e.clientX-drag[0])*scale;y=drag[3]+(e.clientY-drag[1])*scale;transform()}}
- map.onpointerup=map.onpointercancel=()=>drag=null
+ section.querySelector('[data-reset]').onclick=()=>{input.value='';select.value='';updateChoices();draw();input.focus()}
  draw()
 }
 async function chart(fig,base){
