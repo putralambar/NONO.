@@ -1,0 +1,26 @@
+{% assign linked_projects = pubs | where_exp:'r','r.project_url' %}
+{% if projects.size > 0 %}
+  {% if projects.size > 3 %}{% include components/filter.html %}{% endif %}
+  {% include components/cards.html docs=projects %}
+{% elsif linked_projects.size == 0 %}
+  <p class="archive-note">{{ t.no_projects }}</p>
+  {% if f.publications and pubs.size > 0 %}
+    {% assign studies = selected_papers %}
+    {% if studies.size == 0 %}{% assign studies = pubs %}{% endif %}
+    <div class="section-rule"><h2>{{ t.published_studies }}</h2><a href="{{ home }}publications/">{{ t.all_publications }} {% include global/icon.html i="ArrowRight" %}</a></div>
+    <div class="studies">
+    {% for paper in studies limit:3 %}
+      <a class="study" href="{{ home }}publications/{{ paper.slug }}/">
+        {% include components/plate.html index=forloop.index0 %}
+        <div class="kicker">{{ paper.year }}{% if paper.areas.first %} · {{ paper.areas.first | escape }}{% endif %}</div>
+        <h3>{{ paper.title | escape }}</h3>
+        <div class="source-line"><em>{{ paper.venue | escape }}</em>{% include global/icon.html i="ArrowUpRight" %}</div>
+      </a>
+    {% endfor %}
+    </div>
+  {% else %}{% include components/directory.html related=true %}{% endif %}
+{% endif %}
+{% if linked_projects.size > 0 %}
+  <h2>{{ t.from_catalog }}</h2>
+  {% for item in linked_projects %}{% include publications/row.html item=item %}{% endfor %}
+{% endif %}

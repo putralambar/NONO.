@@ -1,0 +1,7 @@
+{% assign data = include.item %}
+{% include components/fields.html doc=data keys="edition,series,chapter,editor,address,organization,issn,version,format,note,eprint" %}
+{% assign chapter_list = data.contents | localize:page.lang,data.contents_id %}
+{% if chapter_list.size > 0 %}
+  <h2>{{ site.data.fields.contents[page.lang] }}</h2>
+  <ol class="book-contents">{% for chapter in chapter_list %}<li>{{ chapter | escape }}</li>{% endfor %}</ol>
+{% endif %}

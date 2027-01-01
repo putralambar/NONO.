@@ -1,0 +1,20 @@
+{% assign plate = include.index | modulo:3 %}
+<svg class="plate plate-{{ plate }}" viewBox="0 0 420 242" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+  {% case plate %}
+  {% when 0 %}
+    <circle cx="302" cy="75" r="47" fill="var(--sun)" stroke="none"/>
+    {% for n in (0..32) %}
+    <path d="M-5 {{ n | times:5 | plus:121 }} Q99 {{ n | times:7 | minus:100 }} 204 {{ n | times:2 | plus:140 }} T440 {{ n | times:6 | plus:70 }}"/>
+    {% endfor %}
+  {% when 1 %}
+    <circle cx="215" cy="121" r="63" fill="var(--sun)" stroke="none"/>
+    {% for n in (0..34) %}
+      <ellipse cx="210" cy="121" rx="157" ry="53" transform="rotate({{ n | times:5 }} 210 121)" />
+    {% endfor %}
+  {% else %}
+    <circle cx="142" cy="99" r="64" fill="var(--sun)" stroke="none"/>
+    {% for n in (0..28) %}
+      <path transform="translate({{ n | times:7 }} {{ n | times:-2 }})" d="M-45 273 85 120 161 201 225 135 330 262" />
+    {% endfor %}
+  {% endcase %}
+</svg>

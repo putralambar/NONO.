@@ -1,0 +1,7 @@
+<span class="jacket" aria-hidden="true">
+  <span class="byline">{{ item.authors.first | escape }}{% if item.authors.size > 2 %} et al.{% elsif item.authors.size == 2 %} &amp; {{ item.authors.last | escape }}{% endif %}</span>
+  <span class="jacket-title{% if item.title.size > 45 %} long{% endif %}">{{ item.title | escape }}</span>
+  {% include components/book-art.html %}
+  <span class="imprint">{{ item.venue | escape }}<span>{{ item.year }}</span></span>
+  {% if jacket %}<img src="{{ jacket | escape }}" alt="" draggable="false" referrerpolicy="no-referrer">{% endif %}
+</span>

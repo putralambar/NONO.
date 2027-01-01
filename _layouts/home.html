@@ -1,0 +1,22 @@
+---
+layout: default
+---
+{% include global/init.html %}
+<section class="hero grid">
+<div class="intro">
+<div class="eyebrow">{{ t.portfolio }}</div>
+<h1>{{ p.name }}<span>.</span></h1>
+<div class="role">{{ p.role | localize: page.lang, p.role_id }}</div>
+<a class="affiliation" href="{{ p.faculty_url }}">{% include global/icon.html i="Landmark" %}{{ p.institution }}</a>
+<p>{{ p.bio | localize: page.lang, p.bio_id | escape }}</p>
+<div class="actions">{% if f.research %}<a class="btn primary" href="{{ home }}research/">{{ t.explore }} {% include global/icon.html i="ArrowRight" %}</a>{% endif %}<a class="btn" href="{{ home }}cv/">{% include global/icon.html i="FileText" %} {{ t.viewcv }}</a></div>
+{% include global/social.html %}
+</div>
+{% if site.data.settings.hero == 'portrait' %}{% include hero/portrait.html %}{% else %}<div class="portrait graphic">{% include hero/wave.html %}</div>{% endif %}
+</section>
+{% include bento/home.html %}
+{% if f.articles and site.posts.size > 0 %}
+  <div class="section-rule"><h2>{{ t.articles }}</h2><a href="{{ home }}blog/">{{ t.see }} {% include global/icon.html i="ArrowRight" %}</a></div>
+  {% include blog/feature.html post=site.posts.first %}
+{% endif %}
+{% include components/sections.html %}

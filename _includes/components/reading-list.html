@@ -1,0 +1,9 @@
+<div class="reading-list">
+  {% for row in include.entries %}
+  <a href="{{ home }}publications/{{ row.slug }}/">
+    <span class="entry-date">{{ row.year | default:t.unspecified }}</span>
+    <div><h3>{{ row.title | escape }}</h3><p>{{ row.venue | escape }}</p></div>
+    {% include global/icon.html i="ArrowUpRight" %}
+  </a>
+  {% endfor %}
+</div>

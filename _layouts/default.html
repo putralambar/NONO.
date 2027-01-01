@@ -1,0 +1,17 @@
+<!doctype html>
+{% assign t = site.data.translations[page.lang] %}{% assign p = site.data.profile %}{% assign prefix = page.prefix %}{% assign home = '/' | prepend: prefix | relative_url %}{% assign pubs = site.data.generated.publications %}{% assign f = site.features %}
+<html {% if site.local_libs %}data-libs{% endif %} lang="{{ page.lang }}" data-appearance="{% if f.dark_mode %}{{ site.appearance.default }}{% else %}light{% endif %}" data-root="{{ '/' | relative_url }}" data-home="{{ home }}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>const root=document.documentElement;root.classList.add('js');{% if f.dark_mode %}try{root.dataset.appearance=localStorage.getItem('appearance')||root.dataset.appearance}catch{}{% endif %}</script>
+{% include global/head.html %}
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+{% if page.math and site.local_libs %}<link rel="stylesheet" href="{{ '/assets/lib/katex.min.css' | relative_url }}"><script defer src="{{ '/assets/lib/katex.min.js' | relative_url }}"></script>{% endif %}
+<script type="module" src="{{ '/assets/js/core/main.js' | relative_url }}"></script>
+</head>
+<body>{% include global/icons.html %}{% include navigation/header.html %}
+<main id="main" class="wrap" data-section="{{ page.section | escape }}" data-layout="{{ page.layout | escape }}">{{ content }}</main>
+<footer class="wrap"><div>{% include global/brand.html %}<p>© {{ site.time | date: '%Y' }} {{ p.name }}<br>{{ p.institution }}</p></div><div>{% include global/social.html %}<p><a href="{{ home }}contact/">{{ t.contact }}</a> · <a href="{{ '/feed.xml' | relative_url }}">RSS</a> · <a href="{{ '/sitemap.xml' | relative_url }}">Sitemap</a></p></div></footer>
+{% if f.command_palette %}<dialog id="finder" aria-label="{{ t.find }}"><form method="dialog"><label>{% include global/icon.html i="Search" %}<input type="search" autofocus placeholder="{{ t.find }}" aria-label="{{ t.search }}"></label><button aria-label="{{ t.close }}">{% include global/icon.html i="X" %}</button></form><div class="matches" aria-live="polite"></div></dialog>{% endif %}
+<script type="application/json" id="strings">{{ t | jsonify | replace: '<','\u003c' }}</script>
+</body></html>

@@ -1,0 +1,46 @@
+<svg class="jacket-art" viewBox="0 0 240 164" fill="none" aria-hidden="true" preserveAspectRatio="none">
+  {% case design %}
+  {% when 0 %}
+    <circle cx="184" cy="48" r="40" fill="#ffba41"/>
+    {% for i in (0..5) %}
+      {% assign x = i | times:37 | minus:4 %}
+      {% assign y = i | times:-13 | plus:102 %}
+      <g transform="translate({{ x }} {{ y }})">
+        <path d="M0 12 24 0 61 18 37 30Z" fill="#fff2cf"/>
+        <path d="M37 30 61 18V130H37Z" fill="#972728"/>
+        <path d="M0 12 37 30V150H0Z" fill="#191e30"/>
+        <path d="M6 21 31 33M6 28 31 40M6 35 31 47M6 42 31 54M6 49 31 61M6 56 31 68M6 63 31 75M6 70 31 82M6 77 31 89M6 84 31 96" stroke="#fb6040" stroke-width="2"/>
+      </g>
+    {% endfor %}
+  {% when 1 %}
+    {% for i in (0..9) %}
+      <rect x="16" y="19" width="102" height="102" rx="22" transform="translate({{ i | times:12 }} {{ i | times:4 }})" fill="#ffc54e" stroke="#202330" stroke-width="2"/>
+    {% endfor %}
+    <circle cx="175" cy="106" r="34" fill="#202330"/>
+    <circle cx="175" cy="106" r="13" fill="#fff3d9"/>
+  {% when 2 %}
+    <circle cx="105" cy="87" r="78" fill="#ed6937"/>
+    {% for i in (0..7) %}
+      <path d="M-6 52 50 74 105 52 160 74 216 52 264 74" stroke="#212747" stroke-width="6" transform="translate(0 {{ i | times:14 }})"/>
+    {% endfor %}
+  {% when 3 %}
+    <path d="M20 160 118 0 220 160Z" fill="#e8debd"/>
+    {% for i in (0..12) %}
+      <circle cx="{{ i | times:7 | plus:78 }}" cy="93" r="63" stroke="#154b46" stroke-width="2"/>
+    {% endfor %}
+    <circle cx="117" cy="93" r="17" fill="#fa693d"/>
+  {% when 4 %}
+    {% for i in (0..6) %}
+      <g transform="translate({{ i | times:35 }} 0)">
+        <path d="M0 164V{{ i | times:-17 | plus:142 }}l36 -18V164" fill="#322844"/>
+        <circle cx="17" cy="{{ i | times:-17 | plus:116 }}" r="10" fill="#fae6c8"/>
+      </g>
+    {% endfor %}
+  {% else %}
+    <circle cx="124" cy="85" r="72" fill="#f7eacf"/>
+    {% for i in (0..14) %}
+      <ellipse cx="124" cy="85" rx="78" ry="19" transform="rotate({{ i | times:12 }} 124 85)" stroke="#4bb5c2" stroke-width="2.2"/>
+    {% endfor %}
+    <circle cx="124" cy="85" r="22" fill="#fa5d39"/>
+  {% endcase %}
+</svg>

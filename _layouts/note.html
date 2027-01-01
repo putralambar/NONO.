@@ -1,0 +1,14 @@
+---
+layout: entry
+---
+{% include global/init.html %}
+<div class="prose note-body">{{ content }}</div>
+{% capture related_notes %}
+  {% for n in site.notes %}{% if n.slug != page.slug %}
+    {% if n.outgoing contains page.slug or n.category == page.category %}
+      <a class="line" href="{{ n.url | prepend:prefix | relative_url }}">{% if n.outgoing contains page.slug %}{{ t.backlinks }} · {% endif %}{{ n.title | localize:page.lang,n.title_id | escape }} ↗</a>
+    {% endif %}
+  {% endif %}{% endfor %}
+{% endcapture %}
+{% assign related_notes = related_notes | strip %}
+{% if related_notes != '' %}<h2>{{ t.related_notes }}</h2>{{ related_notes }}{% endif %}

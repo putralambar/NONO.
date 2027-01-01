@@ -1,0 +1,62 @@
+status: {en: Status, id: Status}
+start_date: {en: Start, id: Mulai}
+end_date: {en: End, id: Akhir}
+research_areas: {en: Research areas, id: Bidang}
+funding: {en: Funding, id: Pendanaan}
+members: {en: Collaborators, id: Kolaborator}
+technologies: {en: Technologies, id: Teknologi}
+contributors: {en: Contributors, id: Kontributor}
+repository: {en: Repository, id: Repositori}
+demo: {en: Demo, id: Demo}
+documentation: {en: Documentation, id: Dokumentasi}
+license: {en: License, id: Lisensi}
+version: {en: Version, id: Versi}
+language: {en: Language, id: Bahasa}
+dependencies: {en: Dependencies, id: Dependensi}
+source: {en: Source, id: Sumber}
+collection_period: {en: Collection period, id: Periode pengumpulan}
+observations: {en: Observations, id: Pengamatan}
+variables: {en: Variables, id: Variabel}
+format: {en: Format, id: Format}
+doi: {en: DOI, id: DOI}
+download: {en: Download, id: Unduh}
+code: {en: Course code, id: Kode mata kuliah}
+semester: {en: Semester, id: Semester}
+credits: {en: Credits, id: SKS}
+syllabus: {en: Syllabus, id: Silabus}
+materials: {en: Materials, id: Materi}
+reading: {en: Reading, id: Bacaan}
+platform: {en: Course site, id: Situs kelas}
+purchase: {en: Purchase, id: Pembelian}
+poster: {en: Poster, id: Poster}
+edition: {en: Edition, id: Edisi}
+series: {en: Series, id: Seri}
+chapter: {en: Chapter, id: Bab}
+address: {en: Place, id: Tempat}
+editor: {en: Editor, id: Editor}
+organization: {en: Organization, id: Organisasi}
+note: {en: Note, id: Catatan}
+eprint: {en: Identifier, id: Pengenal}
+issn: {en: ISSN, id: ISSN}
+preview: {en: Preview, id: Pratinjau}
+event: {en: Event, id: Acara}
+website: {en: Website, id: Situs web}
+location: {en: Location, id: Lokasi}
+slides: {en: Slides, id: Salindia}
+video: {en: Video, id: Video}
+created: {en: Created, id: Dibuat}
+usage: {en: Usage, id: Penggunaan}
+example: {en: Example, id: Contoh}
+objectives: {en: Objectives, id: Tujuan}
+outcomes: {en: Learning outcomes, id: Capaian pembelajaran}
+assignments: {en: Assignments, id: Tugas}
+references: {en: References, id: Referensi}
+notes_url: {en: Lecture notes, id: Catatan kuliah}
+modules: {en: Practical modules, id: Modul praktikum}
+source_code: {en: Source code, id: Kode sumber}
+supplementary: {en: Supplementary materials, id: Materi tambahan}
+architecture: {en: Architecture, id: Arsitektur}
+features: {en: Features, id: Fitur}
+contents: {en: Contents, id: Daftar isi}
+installation: {en: Installation, id: Instalasi}
+reproduction: {en: Reproducibility, id: Reproduksibilitas}

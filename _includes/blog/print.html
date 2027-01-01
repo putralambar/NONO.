@@ -1,0 +1,9 @@
+<svg class="story-print" viewBox="0 0 480 310" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+  <rect width="480" height="310" fill="#203f40"/>
+  <circle cx="240" cy="125" r="81" fill="#e79865"/>
+  <path d="M0 310V214Q130 165 240 239Q350 165 480 214V310" fill="#102c30"/>
+  {% for n in (0..22) %}
+    <path d="M-8 {{ n | times:3 | plus:146 }} Q112 {{ n | times:4 | plus:60 }} 240 {{ n | times:3 | plus:181 }} Q368 {{ n | times:4 | plus:60 }} 488 {{ n | times:3 | plus:146 }}" stroke="#f3dfb7" stroke-width="1.15" fill="none"/>
+  {% endfor %}
+  <path d="M240 184v61" stroke="#f3dfb7"/>
+</svg>

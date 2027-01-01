@@ -1,0 +1,7 @@
+---
+layout: entry
+---
+{% include global/init.html %}
+{% include components/fields.html doc=page keys="code,semester,credits,platform,syllabus,outcomes" %}
+<div class="prose course-body">{{ content }}</div>
+{% include components/fields.html doc=page keys="materials,reading,assignments,notes_url,modules" %}

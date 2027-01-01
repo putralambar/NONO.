@@ -1,0 +1,13 @@
+---
+---
+@use "system";
+@use "home";
+@use "content";
+@use "extra";
+@use "books";
+@use "editorial";
+@use "details";
+:root {--red:{{ site.appearance.accent }};--red-dark:{{ site.appearance.accent_dark }};}
+{% if site.local_libs %}{% for item in site.fonts %}
+@font-face{font-family:"{{ item }}";src:url("../fonts/{{ item }}.woff2") format("woff2");font-weight: 100 900;font-display:swap}
+{% endfor %}{% endif %}

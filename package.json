@@ -1,0 +1,19 @@
+{
+  "name": "jekyll-theme-nono",
+  "version": "2.2.0",
+  "private": true,
+  "scripts": {
+    "assets": "node _assets.cjs",
+    "test": "node tests/browser.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.56.1",
+    "@fontsource-variable/inter": "5.2.8",
+    "@fontsource-variable/space-grotesk": "5.2.8",
+    "@fontsource-variable/source-serif-4": "5.2.8",
+    "@fontsource-variable/jetbrains-mono": "5.2.8",
+    "fuse.js": "7.1.0",
+    "katex": "0.16.25",
+    "esbuild": "0.25.11"
+  }
+}

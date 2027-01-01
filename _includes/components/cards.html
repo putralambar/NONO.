@@ -1,0 +1,15 @@
+<div class="gallery">
+{% for d in include.docs %}
+<a class="tile" href="{{ d.url | prepend:prefix | relative_url }}" data-area="{{ d.research_areas | join:'|' | escape }}" data-status="{{ d.status | escape }}" data-category="{{ d.category | escape }}">
+  {% if d.image %}<img loading="lazy" width="560" height="300" src="{{ d.image | resource }}" alt="{{ d.alt | escape }}">
+  {% elsif d.art or page.section == 'projects' %}{% include components/plate.html index=forloop.index0 %}
+  {% else %}<div class="entry-date">{% if d.year or d.updated %}{{ d.year | default:d.updated }}{% elsif d.collection == 'posts' or d.collection == 'talks' %}{{ d.date | date:'%F' }}{% else %}{{ forloop.index | prepend:'0' | slice:-2,2 }}{% endif %}</div>{% endif %}
+  <div class="entry-copy">
+    <div class="kicker">{{ d.category | localize:page.lang,d.category_id | default:d.research_areas.first | escape }}{% if d.status %} · {{ t[d.status] | default:d.status }}{% endif %}{% if d.image or d.art or page.section == 'projects' %}{% if d.year %} · {{ d.year }}{% endif %}{% endif %}</div>
+    <h3>{{ d.title | localize:page.lang,d.title_id | escape }}</h3>
+    <p>{{ d.summary | localize:page.lang,d.summary_id | escape }}</p>
+  </div>
+  {% include global/icon.html i="ArrowUpRight" %}
+</a>
+{% endfor %}
+</div>

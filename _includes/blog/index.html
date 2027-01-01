@@ -1,0 +1,11 @@
+{% if site.posts.size > 0 %}
+  {% include blog/feature.html post=site.posts.first %}
+  {% if site.posts.size > 1 %}
+    <div class="section-rule"><h2>{{ t.post_archive }}</h2><a href="{{ '/feed.xml' | relative_url }}">RSS {% include global/icon.html i="Rss" %}</a></div>
+    {% assign archive = site.posts | slice:1,site.posts.size %}
+    {% if archive.size > 3 %}{% include components/filter.html %}{% endif %}
+    {% include components/cards.html docs=archive %}
+  {% else %}
+    <a class="text-link blog-rss" href="{{ '/feed.xml' | relative_url }}">{% include global/icon.html i="Rss" %} RSS</a>
+  {% endif %}
+{% else %}{% include components/empty.html %}{% endif %}

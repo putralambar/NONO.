@@ -1,0 +1,11 @@
+{% assign story = include.post %}
+<a class="story" href="{{ story.url | prepend:prefix | relative_url }}">
+  <div class="story-copy">
+    <div class="kicker">{{ story.date | date:'%d.%m.%Y' }}{% if story.category %} · {{ story.category | localize:page.lang,story.category_id | escape }}{% endif %}</div>
+    <h2>{{ story.title | localize:page.lang,story.title_id | escape }}</h2>
+    {% if story.summary %}<p>{{ story.summary | localize:page.lang,story.summary_id | escape }}</p>{% endif %}
+    <span class="text-link">{{ t.read_post }} {% include global/icon.html i="ArrowRight" %}</span>
+  </div>
+  {% if story.image %}<img src="{{ story.image | resource | escape }}" alt="{{ story.alt | escape }}">
+  {% else %}{% include blog/print.html %}{% endif %}
+</a>

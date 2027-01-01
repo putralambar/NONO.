@@ -1,0 +1,17 @@
+{% assign destinations = 'url,pdf,preview,purchase,code,dataset,supplementary,project_url,repository,documentation,demo,download,slides,poster,video' | split:',' %}
+{% assign seen_urls = '' | split:',' %}
+{% for resource_key in destinations %}
+  {% assign link = include.item[resource_key] %}
+  {% if link == nil or seen_urls contains link %}{% continue %}{% endif %}
+  {% assign seen_urls = seen_urls | push:link %}
+  {% case resource_key %}
+    {% when 'url' %}
+      {% if include.item.kind == 'dataset' or include.item.kind == 'software' or include.item.kind == 'preprint' %}
+        {% assign label = t.source_link %}
+      {% else %}{% assign label = t.publisher %}{% endif %}
+    {% when 'pdf' %}{% assign label = 'PDF' %}
+    {% when 'code','dataset','project_url' %}{% assign label = t[resource_key] %}
+    {% else %}{% assign label = site.data.fields[resource_key][page.lang] %}
+  {% endcase %}
+  <a href="{{ link | resource | escape }}">{{ label | escape }} ↗</a>
+{% endfor %}

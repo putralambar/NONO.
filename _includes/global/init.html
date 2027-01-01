@@ -1,0 +1,3 @@
+{% assign t = site.data.translations[page.lang] %}{% assign p = site.data.profile %}{% assign prefix = page.prefix %}{% assign home = '/' | prepend: prefix | relative_url %}{% assign pubs = site.data.generated.publications %}{% assign f = site.features %}{% assign lab = site.data.lab %}{% assign works = site.research | sort: "year" | reverse %}{% assign projects = site.projects | sort: "year" | reverse %}{% assign notes = site.notes | sort: 'updated' | reverse %}
+{% assign books = pubs | where_exp: 'x', "x.kind == 'book' or x.kind == 'chapter'" %}
+{% assign selected_papers = pubs | where: 'selected',true %}

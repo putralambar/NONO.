@@ -1,0 +1,16 @@
+---
+layout: default
+---
+{% include global/init.html %}
+{% include components/crumbs.html %}
+<div class="detail record">
+  {% include publications/row.html item=page.record detail=true %}
+  {% if page.record.areas.size > 0 %}
+    <div class="subject-links">
+      {% for area in page.record.areas %}
+        <a class="text-link" href="{{ home }}publications/?area={{ area | url_encode }}">{{ area | escape }} ↗</a>
+      {% endfor %}
+    </div>
+  {% endif %}
+  {% include publications/related.html %}
+</div>

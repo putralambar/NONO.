@@ -1,0 +1,21 @@
+- {key: home, en: "Home", id: "Beranda", path: "/", group: none}
+- {key: research, en: "Research", id: "Penelitian", path: "/research/", group: main}
+- {key: publications, en: "Publications", id: "Publikasi", path: "/publications/", group: main}
+- {key: books, en: "Books", id: "Buku", path: "/books/", group: main}
+- {key: projects, en: "Projects", id: "Proyek", path: "/projects/", group: main}
+- {key: lab, en: "Lab", id: "Lab", path: "/lab/", group: main}
+- {key: articles, en: "Blog", id: "Blog", path: "/blog/", group: main}
+- {key: library, en: "Library", id: "Pustaka", path: "/library/", group: main}
+- {key: cv, en: "CV", id: "CV", path: "/cv/", group: main}
+- {key: about, en: "About", id: "Profil", path: "/about/", group: more}
+- {key: teaching, en: "Teaching", id: "Pengajaran", path: "/teaching/", group: more}
+- {key: open-science, en: "Open Science", id: "Sains Terbuka", path: "/open-science/", group: more}
+- {key: datasets, en: "Datasets", id: "Kumpulan Data", path: "/datasets/", group: more}
+- {key: software, en: "Software", id: "Perangkat Lunak", path: "/software/", group: more}
+- {key: intelligence, en: "Research Intelligence", id: "Analisis Penelitian", path: "/intelligence/", group: more}
+- {key: observatory, en: "Observatory", id: "Observatorium", path: "/observatory/", group: more}
+- {key: notes, en: "Research Notes", id: "Catatan Penelitian", path: "/notes/", group: more}
+- {key: prompts, en: "Prompts", id: "Pustaka Prompt", path: "/prompts/", group: more}
+- {key: talks, en: "Talks & Presentations", id: "Presentasi", path: "/talks/", group: more}
+- {key: contact, en: "Contact", id: "Kontak", path: "/contact/", group: more}
+- {key: error, en: "Page not found", id: "Halaman tidak ditemukan", path: "/error/", group: none}

@@ -1,0 +1,41 @@
+---
+layout: default
+---
+{% include global/init.html %}
+{% include components/crumbs.html %}
+<article class="detail manuscript">
+  <div class="entry-head">
+    {% assign category = page.category | localize:page.lang,page.category_id %}
+    {% if category or page.year or page.updated or page.section == 'articles' or page.section == 'talks' %}
+      <div class="kicker">
+        {{ category | escape }}
+        {% if page.section == 'articles' or page.section == 'talks' %}
+          {% if page.date %}{% if category %} · {% endif %}<time datetime="{{ page.date | date:'%F' }}">{{ page.date | date:'%d.%m.%Y' }}</time>{% endif %}
+        {% elsif page.updated %}{% if category %} · {% endif %}{{ t.updated }} {{ page.updated | escape }}
+        {% elsif page.year %}{% if category %} · {% endif %}{{ page.year | escape }}{% endif %}
+      </div>
+    {% endif %}
+    <h1>{{ page.title | escape }}</h1>
+    {% assign intro = page.summary | localize:page.lang,page.summary_id %}
+    {% if intro %}<p class="lead">{{ intro | escape }}</p>{% endif %}
+    {% if page.image %}<img class="hero-photo" src="{{ page.image | resource | escape }}" alt="{{ page.alt | escape }}">{% endif %}
+  </div>
+  {% if page.layout == 'entry' %}
+    {% include components/fields.html doc=page %}
+    <div class="prose">{{ content }}</div>
+  {% else %}{{ content }}{% endif %}
+  {% if page.tags.size > 0 %}<p class="tags">{{ page.tags | join:' · ' | escape }}</p>{% endif %}
+  {% for chart in page.visualizations %}
+    <figure data-chart="{{ chart | jsonify | escape }}"><h2>{{ chart.title | escape }}</h2><a href="{{ chart.source | resource | escape }}">JSON ↓</a></figure>
+  {% endfor %}
+  {% assign keys = 'research,projects,datasets,software,notes,teaching,lab,talks,prompts' | split:',' %}
+  {% for key in keys %}{% for d in site[key] %}
+    {% if page[key] contains d.slug or d[page.section] contains page.slug %}
+      <a class="line" href="{{ d.url | prepend:prefix | relative_url }}">{{ t[key] }} / {{ d.title | localize:page.lang,d.title_id | escape }} ↗</a>
+    {% endif %}
+  {% endfor %}{% endfor %}
+  {% if f.publications and page.publications.size > 0 %}
+    {% assign linked = pubs | where_exp:'i','page.publications contains i.key' %}
+    {% if linked.size > 0 %}<h2>{{ t.publications }}</h2>{% include components/reading-list.html entries=linked %}{% endif %}
+  {% endif %}
+</article>

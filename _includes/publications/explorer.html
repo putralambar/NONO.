@@ -1,0 +1,13 @@
+{% if pubs.size == 0 %}<p>{{ t.empty }}</p>{% else %}
+<div class="explorer" data-size="{{ site.data.settings.page_size }}" data-default="{{ site.bibliography.default_sort }}">
+<details class="filters interactive" open><summary>{{ t.filters }} {% include global/icon.html i="ChevronDown" %}</summary>
+<form id="filters">
+{% assign facets = "type,year,author,area,venue" | split:',' %}{% for facet in facets %}<label>{{ t[facet] }}<select name="{{ facet }}"><option value="">{{ t.all }}</option></select></label>{% endfor %}
+<label class="check"><input type="checkbox" name="selected">{{ t.featured }}</label>
+<button class="btn" type="reset">{{ t.reset }}</button>
+</form></details>
+<div><div class="interactive"><label class="field">{% include global/icon.html i="Search" %}<input type="search" name="q" placeholder="{{ t.query }}" aria-label="{{ t.query }}" form="filters"></label>
+<div class="tools"><output aria-live="polite"></output><select name="sort" form="filters" aria-label="{{ t.sort }}">{% for k in (1..3) %}{% assign sorts = 'newest,oldest,alpha' | split:',' %}{% assign s = sorts[forloop.index0] %}<option value="{{ s }}">{{ t[s] }}</option>{% endfor %}</select></div><div class="actions" id="chips"></div></div>
+<div id="records">{% for item in pubs %}{% include publications/row.html item=item %}{% endfor %}</div>
+<button id="more" class="btn" hidden>{{ t.more }}</button>
+</div></div>{% endif %}

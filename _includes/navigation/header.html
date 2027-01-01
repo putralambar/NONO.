@@ -1,0 +1,13 @@
+<a class="skip" href="#main">{{ t.skip }}</a>
+<header><div class="wrap bar">{% include global/brand.html %}
+<nav id="navigation" aria-label="{{ t.menu }}">
+{% for n in site.data.navigation %}{% if n.group == 'main' %}
+{% if n.key == 'library' %}<details class="drop"><summary>{{ t.library }} {% include global/icon.html i="ChevronDown" %}</summary><div class="dropdown">{% for v in site.data.navigation %}{% if v.group == 'more' %}<a href="{{ v.path | prepend: prefix | relative_url }}" {% if page.section == v.key %}aria-current="page"{% endif %}>{{ t[v.key] }}</a>{% endif %}{% endfor %}</div></details>
+{% else %}<a href="{{ n.path | prepend: prefix | relative_url }}" {% if page.section == n.key %}aria-current="page"{% endif %}>{{ t[n.key] }}</a>{% endif %}
+{% endif %}{% endfor %}</nav>
+<div class="utilities">
+{% if site.features.command_palette %}<button data-find aria-label="{{ t.search }}" aria-keyshortcuts="Control+k Meta+k">{% include global/icon.html i="Search" %}</button>{% endif %}
+{% if site.features.dark_mode %}<button data-mode aria-label="{{ t.mode }}">{% include global/icon.html i="Sun" %}{% include global/icon.html i="Moon" %}</button><span id="appearance-status" role="status" hidden></span>{% endif %}
+{% if site.features.multilingual %}<details class="language"><summary aria-label="Language / Bahasa">{{ page.lang | upcase }} {% include global/icon.html i="ChevronDown" %}</summary><div class="dropdown"><a href="{{ page.en_url | relative_url }}" lang="en">English</a><a href="{{ page.id_url | relative_url }}" lang="id">Indonesia</a></div></details>{% endif %}
+<button id="burger" aria-expanded="false" aria-controls="navigation" aria-label="{{ t.menu }}">{% include global/icon.html i="Menu" %}</button></div>
+</div></header>

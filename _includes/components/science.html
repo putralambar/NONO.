@@ -1,0 +1,3 @@
+{% if f.publications %}<h2>{{ t.public }}</h2><p><a class="btn" href="{{ '/assets/data/publications.json' | relative_url }}" download>{{ t.download }} JSON ↓</a></p>{% endif %}
+{% assign keys = 'datasets,software,notes,observatory' | split:',' %}{% for key in keys %}{% if f[key] %}<a class="line" href="{{ home }}{{ key }}/">{{ t[key] }} ↗</a>{% endif %}{% endfor %}
+{% for item in pubs %}{% if item.dataset or item.supplementary or item.code or item.repository or item.kind == 'dataset' or item.kind == 'software' %}{% include publications/row.html item=item %}{% endif %}{% endfor %}

@@ -1,0 +1,7 @@
+---
+layout: entry
+---
+{% include global/init.html %}
+{% include components/fields.html doc=page keys="status,technologies,contributors,members,start_date,end_date,repository,demo,documentation,license" %}
+<div class="prose project-body">{{ content }}</div>
+{% include components/fields.html doc=page keys="features,architecture,source_code,supplementary" %}

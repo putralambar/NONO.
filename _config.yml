@@ -1,0 +1,73 @@
+title: Nono Heryana | Academic Research Portfolio
+brand: NONO.
+theme_name: jekyll-theme-nono
+version: 2.2.0
+url: ""
+baseurl: ""
+lang: en
+timezone: Asia/Jakarta
+appearance:
+  default: system
+  accent: "#C82F36"
+  accent_dark: "#FF6268"
+features:
+  publications: true
+  research: true
+  projects: true
+  lab: true
+  teaching: true
+  books: true
+  datasets: true
+  software: true
+  notes: true
+  articles: true
+  prompts: true
+  talks: true
+  open-science: true
+  intelligence: true
+  observatory: true
+  command_palette: true
+  dark_mode: true
+  multilingual: true
+bibliography:
+  directory: _bibliography
+  author_aliases: [Nono Heryana, "Heryana, Nono", N. Heryana]
+  default_sort: newest
+analytics:
+  enabled: false
+plugins: [jekyll-feed]
+permalink: /blog/:title/
+sass:
+  style: compressed
+exclude: [Gemfile, Gemfile.lock, node_modules, vendor, tests, templates, screenshots, reports, README.md, LICENSE, CHANGELOG.md, PROFILE_VERIFICATION.md, DESIGN_SYSTEM.md, CONTENT_GUIDE.md, TEST_REPORT.md, ASSET_ATTRIBUTION.md, package.json, package-lock.json, setup.sh, setup.ps1, build.sh, build.ps1, serve.sh, serve.ps1, NONO_Swiss_Academic_Jekyll_V1.zip, NONO_Editorial_Jekyll_V2.zip, NONO_Editorial_Jekyll_V2.1.zip, NONO_Editorial_Jekyll_V2.2.zip]
+collections:
+  research:
+    output: true
+    permalink: /research/:name/
+  projects:
+    output: true
+    permalink: /projects/:name/
+  teaching:
+    output: true
+    permalink: /teaching/:name/
+  books:
+    output: false
+    permalink: /books/:name/
+  datasets:
+    output: true
+    permalink: /datasets/:name/
+  software:
+    output: true
+    permalink: /software/:name/
+  lab:
+    output: true
+    permalink: /lab/:name/
+  notes:
+    output: true
+    permalink: /notes/:name/
+  prompts:
+    output: true
+    permalink: /prompts/:name/
+  talks:
+    output: true
+    permalink: /talks/:name/

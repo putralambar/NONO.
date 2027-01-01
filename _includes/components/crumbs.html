@@ -1,0 +1,7 @@
+{% assign parent = page.section %}
+{% if page.section == 'articles' %}{% assign parent = 'blog' %}{% elsif page.layout == 'book' %}{% assign parent = 'books' %}{% endif %}
+<div class="crumbs meta">
+  <a href="{{ home }}">{{ t.home }}</a> /
+  {% if page.layout == 'page' or page.layout == 'cv' %}{{ t[page.section] }}
+  {% else %}<a href="{{ home }}{{ parent }}/">{% if parent == 'books' %}{{ t.books }}{% else %}{{ t[page.section] }}{% endif %}</a>{% endif %}
+</div>

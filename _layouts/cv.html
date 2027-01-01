@@ -1,0 +1,62 @@
+---
+layout: default
+---
+{% include global/init.html %}
+{% include components/crumbs.html %}
+<div class="cv-sheet">
+  <div class="cv-head">
+    <h1 class="page-title">{{ t.fullcv }}<span>.</span></h1>
+    <div class="actions">
+      <button id="print" class="btn">{% include global/icon.html i="Printer" %}{{ t.print }}</button>
+      {% if site.data.cv.concise %}<button id="length" aria-pressed="false">{{ t.shortcv }}</button>{% endif %}
+      {% if site.data.cv.pdf %}<a download class="btn" href="{{ site.data.cv.pdf | resource | escape }}">{{ t.download }} PDF</a>{% endif %}
+    </div>
+  </div>
+  <div class="cv-row cv-person">
+    <h2>{{ p.name | escape }}{% if p.credential and p.credential != empty %}, {{ p.credential | escape }}{% endif %}</h2>
+    <div><p>{{ p.program }} · {{ p.faculty }}<br>{{ p.institution }}</p>
+      <a class="text-link" href="mailto:{{ p.email }}">{{ p.email }}</a>
+      <div class="cv-long">{% include global/social.html %}</div>
+    </div>
+  </div>
+  {% if p.interests.size > 0 %}
+    <div class="cv-row"><h2>{{ t.interests }}</h2><div>{% include components/interests.html %}</div></div>
+  {% endif %}
+  {% for key in site.data.cv.sections %}
+    {% assign entries = site.data[key] %}
+    {% if entries.size > 0 %}
+      <section class="cv-row"><h2>{{ t[key] | default:key | escape }}</h2>
+        <div>{% for entry in entries %}
+          <div class="cv-item"><strong>{{ entry.title | localize:page.lang,entry.title_id | escape }}</strong>
+            {% if entry.url %}<a href="{{ entry.url | resource }}" aria-label="{{ entry.title | escape }}">↗</a>{% endif %}
+            <p>{{ entry.detail | localize:page.lang,entry.detail_id | escape }}</p>
+          </div>
+        {% endfor %}</div>
+      </section>
+    {% endif %}
+  {% endfor %}
+  {% assign sections = 'research,projects,teaching,talks,datasets,software' | split:',' %}
+  {% for key in sections %}{% if f[key] and site[key].size > 0 %}
+    <section class="cv-row cv-long"><h2>{{ t[key] }}</h2>
+      <div>{% for d in site[key] %}<a class="line" href="{{ d.url | prepend:prefix | relative_url }}">{{ d.year }} {{ d.title | localize:page.lang,d.title_id | escape }} ↗</a>{% endfor %}</div>
+    </section>
+  {% endif %}{% endfor %}
+  {% if f.publications and pubs.size > 0 %}
+    {% assign groups = pubs | group_by:'kind' %}
+    {% for group in groups %}
+      <section class="cv-row{% unless site.data.generated.cv_types contains group.name %} cv-long{% endunless %}">
+        <h2>{{ t[group.name] | default:group.name | escape }} <small class="cv-long">{{ group.size }}</small></h2>
+        <div>{% for item in group.items %}
+          <div class="cv-item{% unless site.data.generated.cv_keys contains item.key %} cv-long{% endunless %}">
+            <a href="{{ home }}publications/{{ item.slug }}/"><strong>{{ item.title | escape }}</strong> ↗</a>
+            <p>{{ item.authors | join:', ' | escape }}{% if item.year %} ({{ item.year }}){% endif %}</p>
+            {% if item.venue != empty or item.doi or item.isbn %}<p><em>{{ item.venue | escape }}</em>
+              {% if item.doi %}{% if item.venue != empty %} · {% endif %}<a href="https://doi.org/{{ item.doi | escape }}">{{ item.doi | escape }}</a>
+              {% elsif item.isbn %}{% if item.venue != empty %} · {% endif %}ISBN {{ item.isbn | escape }}{% endif %}
+            </p>{% endif %}
+          </div>
+        {% endfor %}</div>
+      </section>
+    {% endfor %}
+  {% endif %}
+</div>

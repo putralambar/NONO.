@@ -1,0 +1,18 @@
+<p class="lead">{{ t.derived }}</p>
+{% if page.section == 'observatory' %}
+<figure data-chart='{"type":"line","x":"year","y":"count","source":"/assets/data/annual.json"}'><h2>{{ t.annual }}</h2><a href="{{ '/assets/data/annual.json' | relative_url }}">JSON ↓</a></figure>
+{% include components/timeline.html %}
+{% else %}
+<div class="stats">{% for series in site.data.generated.statistics %}
+{% assign key = series[0] %}<table><caption>{{ t[key] }}</caption><tbody>
+{% for pair in series[1] %}{% assign tag = pair[0] %}<tr><th scope="row">{{ t[tag] | default:tag | escape }}</th><td><meter min="0" max="{{ pubs.size }}" value="{{ pair[1] }}">{{ pair[1] }}</meter> {{ pair[1] }}</td></tr>{% endfor %}
+</tbody></table>{% endfor %}</div>{% endif %}
+{% assign networks = 'coauthors,topics' | split:',' %}
+{% for key in networks %}
+<section id="{{ key }}" data-net="{{ key }}"><h2>{{ t[key] }}</h2>
+<div class="interactive actions"><label class="field">{% include global/icon.html i="Search" %}<input type="search" placeholder="{{ t.search }}" aria-label="{{ t.search }} {{ t[key] }}"></label>
+<select aria-label="{{ t[key] }}"></select><button aria-label="{{ t.zoom }} +" data-zoom="1.3">+</button><button aria-label="{{ t.zoom }} −" data-zoom="0.77">−</button><button data-reset>{{ t.reset }}</button></div>
+<div class="canvas"></div><div class="selection" aria-live="polite"></div>
+<details><summary>{{ t.shared }} ↓</summary>
+{% for pair in site.data.generated.networks[key].nodes %}<div class="line"><strong>{{ pair[0] | escape }}</strong>{% for slug in pair[1] %} · <a href="{{ home }}publications/{{ slug }}/">{{ slug }}</a>{% endfor %}</div>{% endfor %}</details>
+</section>{% endfor %}

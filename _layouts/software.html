@@ -1,0 +1,8 @@
+---
+layout: entry
+---
+{% include global/init.html %}
+{% include components/fields.html doc=page keys="version,language,license,repository,documentation,download,demo,dependencies" %}
+{% if page.installation %}<h2>{{ site.data.fields.installation[page.lang] }}</h2><pre class="install"><code>{{ page.installation | escape }}</code></pre>{% endif %}
+<div class="prose software-body">{{ content }}</div>
+{% include components/fields.html doc=page keys="features,architecture,source_code" %}

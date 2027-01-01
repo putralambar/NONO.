@@ -1,0 +1,30 @@
+{% assign r = include.item %}
+<article class="paper" data-key="{{ r.slug }}">
+  {% if r.cover %}
+    {% unless include.detail and page.layout == 'book' %}
+      <img class="publication-image" src="{{ r.cover | resource | escape }}" loading="lazy" alt="" referrerpolicy="no-referrer">
+    {% endunless %}
+  {% endif %}
+  <div class="meta">{{ r.year | default:t.unspecified }} · {{ t[r.kind] | default:r.entrytype | escape }}</div>
+  {% if include.detail %}<h1>{{ r.title | escape }}</h1>{% else %}<h3><a href="{{ home }}publications/{{ r.slug }}/">{{ r.title | escape }}</a></h3>{% endif %}
+  {% if r.authors.size > 0 %}<p class="authors">{% for author in r.authors %}{% if r.owners contains author %}<strong>{{ author | escape }}</strong>{% else %}{{ author | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>{% endif %}
+  {% capture venue %}<em>{{ r.venue | escape }}</em>{% if r.volume %} {{ r.volume | escape }}{% endif %}{% if r.number %} ({{ r.number | escape }}){% endif %}{% endcapture %}
+  {% if r.venue != empty or r.volume or r.number or r.pages or r.isbn %}
+    <p>{{ venue }}{% if r.pages %}{% if r.venue != empty or r.volume or r.number %} · {% endif %}{{ r.pages | escape }}{% endif %}{% if r.isbn %}{% if r.venue != empty or r.volume or r.pages %} · {% endif %}ISBN {{ r.isbn | escape }}{% endif %}</p>
+  {% endif %}
+  {% if r.doi %}<a class="doi" href="https://doi.org/{{ r.doi | escape }}">DOI {{ r.doi | escape }}</a>{% endif %}
+  {% if include.detail %}
+    {% include publications/text.html item=r detail=true %}
+    {% if r.license or r.language or r.indexing or r.quartile %}<p class="meta">{{ r.language | escape }} {{ r.license | escape }} {{ r.indexing | escape }} {{ r.quartile | escape }}</p>{% endif %}
+    {% if r.tags.size > 0 %}<p class="tags">{{ r.tags | join:' · ' | escape }}</p>{% endif %}
+  {% endif %}
+  <div class="actions">
+    {% unless include.detail %}{% include publications/text.html item=r %}{% endunless %}
+    {% include publications/resources.html item=r %}
+    <button data-cite="{{ r.slug }}">{{ t.cite }}</button><button data-bib="{{ r.slug }}">BibTeX</button>
+  </div>
+  {% if include.detail %}
+    {% include publications/metadata.html item=r %}
+    <details><summary>BibTeX {% include global/icon.html i="ChevronDown" %}</summary><pre>{{ r.raw | escape }}</pre></details>
+  {% endif %}
+</article>

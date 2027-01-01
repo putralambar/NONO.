@@ -1,0 +1,7 @@
+---
+layout: entry
+---
+{% include global/init.html %}
+{% include components/fields.html doc=page keys="source,version,collection_period,observations,variables,format,license,doi,download" %}
+<div class="prose dataset-body">{{ content }}</div>
+{% include components/fields.html doc=page keys="reproduction,supplementary,source_code" %}

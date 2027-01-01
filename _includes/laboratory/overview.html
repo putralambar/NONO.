@@ -1,0 +1,40 @@
+<div class="lab-feature">
+  <div>
+    <p class="lead">{{ lab.overview | localize:page.lang,lab.overview_id }}</p>
+    {% if f.intelligence %}<a class="text-link" href="{{ home }}intelligence/#coauthors">{{ t.see_network }} {% include global/icon.html i="ArrowRight" %}</a>{% endif %}
+  </div>
+  {% if f.publications and pubs.size > 0 %}
+  <div class="authors-chart">
+    <div class="chart-heading"><h2>{{ t.frequent_authors }}</h2><span>{{ t.shared_works }}</span></div>
+    {% assign shown = 0 %}
+    {% assign owners = pubs | map:'owners' | join:'|' | split:'|' | uniq %}
+    {% for pair in site.data.generated.networks.coauthors.nodes %}
+      {% assign author_name = pair[0] %}
+      {% if author_name == p.name or owners contains author_name or author_name == 'others' or author_name contains ' [' or pair[1].size < 2 %}{% continue %}{% endif %}
+      {% if shown == 0 %}{% assign max_count = pair[1].size %}{% endif %}
+      <a href="{{ home }}publications/?author={{ author_name | url_encode }}">
+        <span>{{ author_name | escape }}</span>
+        <span class="track" aria-hidden="true"><i style="width:{{ pair[1].size | times:100.0 | divided_by:max_count }}%"></i></span>
+        <span>{{ pair[1].size }}</span>
+      </a>
+      {% assign shown = shown | plus:1 %}
+      {% if shown == 5 %}{% break %}{% endif %}
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% if site.data.lab_members.size > 0 %}
+<h2>{{ t.team }}</h2>
+{% for m in site.data.lab_members %}
+  <p><strong>{{ m.name | escape }}</strong> · {{ m.role | escape }}</p>
+  {% for d in works %}{% if m.research contains d.slug %}<a class="line" href="{{ d.url | prepend:prefix | relative_url }}">{{ d.title | escape }} ↗</a>{% endif %}{% endfor %}
+  {% for r in pubs %}{% if m.publications contains r.key %}<a class="line" href="{{ home }}publications/{{ r.slug }}/">{{ r.title | escape }} ↗</a>{% endif %}{% endfor %}
+{% endfor %}
+{% endif %}
+{% if site.lab.size > 0 %}{% include components/cards.html docs=site.lab %}{% endif %}
+{% if f.research and works.size > 0 %}<h2>{{ t.areas }}</h2>{% include components/cards.html docs=works %}{% endif %}
+{% if selected_papers.size > 0 %}
+  <div class="section-rule"><h2>{{ t.selectedpub }}</h2><a href="{{ home }}publications/">{{ t.see }} {% include global/icon.html i="ArrowRight" %}</a></div>
+  {% include components/reading-list.html entries=selected_papers %}
+{% endif %}
+<h2>{{ t.collab }}</h2>{% include components/contact.html %}

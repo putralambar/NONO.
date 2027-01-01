@@ -1,0 +1,35 @@
+---
+layout: default
+---
+{% include global/init.html %}{% include components/crumbs.html %}
+<h1 class="page-title">{% if page.section == 'lab' %}{{ lab.name | localize:page.lang,lab.name_id }}{% else %}{{ page.title }}{% endif %}<span>.</span></h1>
+{% case page.section %}
+{% when 'publications' %}{% include publications/explorer.html %}
+{% when 'research' %}{% include research/overview.html %}
+{% when 'projects' %}{% include components/projects.html %}
+{% when 'lab' %}{% include laboratory/overview.html %}
+{% when 'about' %}{% include components/profile.html %}
+{% when 'contact' %}{% include components/contact.html %}{% include global/social.html %}
+{% when 'books' %}{% include components/shelf.html %}
+{% when 'articles' %}{% include blog/index.html %}
+{% when 'intelligence','observatory' %}{% include charts/intelligence.html %}
+{% when 'open-science' %}{% include components/science.html %}
+{% when 'library' %}{% include components/directory.html %}
+{% when 'error' %}<p>{{ t.missing }}</p><div class="actions"><a class="btn primary" href="{{ home }}">{{ t.back }}</a>{% if f.command_palette %}<button data-find>{{ t.search }}</button>{% endif %}{% if f.research %}<a href="{{ home }}research/">{{ t.research }}</a>{% endif %}{% if f.publications %}<a href="{{ home }}publications/">{{ t.publications }}</a>{% endif %}</div>
+{% else %}{% assign docs = site[page.section] %}{% if page.section == 'notes' %}{% assign docs = notes %}{% endif %}
+{% assign bib_items = '' | split:',' %}
+{% if page.section == 'datasets' %}{% assign bib_items = pubs | where_exp:'r',"r.kind == 'dataset' or r.dataset" %}
+{% elsif page.section == 'software' %}{% assign bib_items = pubs | where_exp:'r',"r.kind == 'software' or r.code or r.repository" %}
+{% elsif page.section == 'talks' %}{% assign bib_items = pubs | where_exp:'r',"r.slides or r.video or r.poster" %}{% endif %}
+{% if docs.size > 0 %}
+  {% if docs.size > 3 %}{% include components/filter.html %}{% endif %}
+  {% include components/cards.html docs=docs %}
+{% elsif page.section != 'teaching' and bib_items.size == 0 %}
+  {% include components/empty.html %}
+{% endif %}
+{% if bib_items.size > 0 %}
+  <h2>{{ t.from_catalog }}</h2>
+  {% for item in bib_items %}{% include publications/row.html item=item %}{% endfor %}
+{% endif %}
+{% if page.section == 'teaching' %}{% if f.books %}<h2>{{ t.teaching_note }}</h2>{% include components/shelf.html %}{% endif %}{% endif %}
+{% endcase %}

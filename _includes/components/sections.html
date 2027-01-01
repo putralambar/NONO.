@@ -1,0 +1,13 @@
+{% assign picked = works | where:'featured',true %}
+{% if f.research and picked.size > 0 %}{% include components/heading.html label="selected" path="research" %}{% include components/cards.html docs=picked %}{% endif %}
+{% if f.publications and pubs.size > 0 %}
+  {% include components/heading.html label="recentpub" path="publications" %}
+  {% assign recent_papers = pubs | slice:0,4 %}
+  {% include components/reading-list.html entries=recent_papers %}
+{% endif %}
+{% assign picked = projects | where:'featured',true %}
+{% if f.projects and picked.size > 0 %}{% include components/heading.html label="work" path="projects" %}{% include components/cards.html docs=picked %}{% endif %}
+{% if f.books and books.size > 0 %}{% include components/heading.html label="books" path="books" %}{% include components/shelf.html %}{% endif %}
+{% if f.notes and notes.size > 0 %}{% include components/heading.html label="notes" path="notes" %}{% include components/cards.html docs=notes %}{% endif %}
+{% include components/heading.html label="collab" path="lab" %}
+{% include components/contact.html %}

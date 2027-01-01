@@ -1,0 +1,25 @@
+{% assign doc = include.doc %}
+{% assign wanted = include.keys | split:',' %}
+{% capture lines %}
+  {% for name in site.data.fields %}
+    {% assign key = name[0] %}
+    {% if include.fallback and page.record[key] %}{% continue %}{% endif %}
+    {% if include.fallback and key == 'contents' and page.lang == 'id' and page.record.contents_id %}{% continue %}{% endif %}
+    {% if include.keys %}{% unless wanted contains key %}{% continue %}{% endunless %}{% endif %}
+    {% assign value = doc[key] %}
+    {% if value and value != empty %}
+    <div><dt>{{ name[1][page.lang] }}</dt><dd>
+      {% assign values = value | as_array %}
+      {% for v in values %}
+        {% assign dest = v.url | default:v | resource %}
+        {% if dest %}<a href="{{ dest | escape }}">{{ v.title | default:name[1][page.lang] | escape }} ↗</a>
+        {% elsif key == 'doi' %}<a href="https://doi.org/{{ v | escape }}">{{ v | escape }}</a>
+        {% elsif key == 'status' %}{{ t[v] | default:v | escape }}
+        {% else %}{{ v.title | default:v | escape | newline_to_br }}{% endif %}{% unless forloop.last %} · {% endunless %}
+      {% endfor %}
+    </dd></div>
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+{% assign lines = lines | strip %}
+{% if lines != '' %}<dl class="facts">{{ lines }}</dl>{% endif %}

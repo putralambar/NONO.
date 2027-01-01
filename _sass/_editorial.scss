@@ -1,0 +1,187 @@
+// Typography and rhythm shared by the collection pages and front page.
+:root {
+  --display: "Source Serif 4", source-serif-4, Georgia, "Times New Roman", serif;
+  --serif:var(--display);
+  --sans:inter,"Segoe UI",Arial,sans-serif;
+  --rule:color-mix(in srgb,var(--ink) 55%,var(--bg));
+  --measure:clamp(36px,5vw,76px);
+}
+[data-appearance="light"] {
+  --bg:#fbfaf6;--ink:#212521;--sub:#545852;--panel:#f1f0e9;--border:#dcdcd2;--muted:#73766d;
+}
+@media(prefers-color-scheme:light) {
+  [data-appearance="system"] {--bg:#fbfaf6;--ink:#212521;--sub:#545852;--panel:#f1f0e9;--border:#dcdcd2;--muted:#73766d}
+}
+.wrap {max-width:1180px}
+body {line-height:1.6}
+h1,h2,h3,.role {font-weight:400;letter-spacing:-.035em;line-height:1.12}
+h2 {font-size:clamp(28px,3vw,40px)}
+h3 {font-size:clamp(22px,2vw,28px)}
+a,button {transition:color .18s}
+.brand {font:700 30px/1 Georgia,serif;letter-spacing:-.065em}
+.brand span {font-size:1.18em}
+header {box-shadow:none;border-bottom:1px solid var(--border)}
+nav {gap:clamp(16px,2vw,34px);font-size:15px}
+nav a[aria-current],nav .drop:has([aria-current]) summary {color:var(--accent);font-weight:600}
+nav>a:after {height:1px}
+.dropdown {padding:14px;border-radius:3px;box-shadow:0 12px 28px -16px var(--shade)}
+.dropdown a {border-radius:2px;padding:8px 12px}
+.btn {border-radius:3px}
+.crumbs,.meta,.kicker,.eyebrow,.entry-date {
+  font:600 11px/1.5 var(--sans);
+  letter-spacing:.13em;
+  text-transform:uppercase;
+}
+.crumbs {margin:clamp(26px,3.2vw,46px) 0 14px;color:var(--sub);word-spacing:4px}
+.crumbs a:hover {text-decoration:underline}
+.kicker,.eyebrow {color:var(--accent)}
+.kicker:empty {display:none}
+.crumbs:before,.eyebrow:before {content:"";display:inline-block;width:30px;height:1px;background:var(--accent);vertical-align:middle}
+.crumbs:before {margin-right:12px}
+.page-title {font-size:clamp(48px,5.5vw,80px);margin:0 0 clamp(28px,3.6vw,48px);letter-spacing:-.05em}
+.entry-date {font-variant-numeric:tabular-nums;color:var(--sub);font-size:13px;letter-spacing:.055em}
+.text-link,.section-rule a {
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  font:600 14px/1.4 var(--sans);
+  color:var(--accent);
+}
+.text-link:hover,.section-rule a:hover {color:var(--ink)}
+.text-link .icon,.section-rule a .icon {width:17px;height:17px}
+.section-rule {display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:var(--measure) 0 24px}
+.section-rule h2 {margin:0}
+.section-rule + .reading-list,.section-rule + .gallery {margin-top:0}
+.archive-note {color:var(--sub);font:italic 19px/1.5 var(--serif);margin-top:-12px}
+.archive-note + .section-rule {margin-top:36px;padding-top:24px;border-top:1px solid var(--rule)}
+.empty-collection {border-top:1px solid var(--rule)}
+.empty-collection .lead {margin:32px 0 48px}
+.empty-collection .kicker {margin-bottom:16px}
+.directory {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6%}
+.directory a {display:flex;justify-content:space-between;align-items:center;gap:12px;font:24px/1.3 var(--display);padding:20px 0;border-top:1px solid var(--border)}
+.directory .icon,.source-line .icon {color:var(--accent)}
+
+// The profile and the publication summary share a single baseline.
+.intro h1 {font:400 clamp(48px,7vw,100px)/1 var(--display);letter-spacing:-.06em;margin:22px 0 18px}
+.intro .role {font:italic 400 clamp(22px,2vw,30px)/1.32 var(--display);letter-spacing:-.02em}
+.intro p {max-width:55ch;line-height:1.75}
+.portrait {background:none}
+.portrait .disc {border-radius:48% 48% 0 0;bottom:0;height:83%;max-width:94%;background:var(--panel)}
+.portrait .dotgrid,.portrait .cross {display:none}
+.catalog-strip {display:flex;flex-wrap:wrap;border-block:1px solid var(--rule);padding-block:24px;row-gap:24px}
+.catalog-strip a {flex:1;display:flex;align-items:center;justify-content:center;gap:14px;padding-inline:18px;font-size:15px}
+.catalog-strip a + a {border-left:1px solid var(--border)}
+.catalog-strip .total {color:var(--accent);justify-content:flex-start;padding-left:0}
+.catalog-strip strong {font:400 clamp(32px,3.5vw,50px)/1 var(--display);letter-spacing:-.04em}
+.catalog-strip span {line-height:1.32}
+.catalog-strip a:hover strong {font-style:italic}
+footer {border-top-color:var(--rule);margin-top:var(--measure)}
+.mail {font-family:var(--display);font-weight:400;letter-spacing:-.035em}
+
+// Dated reading lists and collection entries
+.gallery,.reading-list {border-top:1px solid var(--rule);margin:28px 0}
+.reading-list>a,.gallery .tile {
+  background:transparent;
+  border:0;
+  border-bottom:1px solid var(--border);
+  border-radius:0;
+  padding:clamp(20px,2.2vw,32px) 0;
+  display:grid;
+  grid-template-columns:clamp(100px,12vw,155px) minmax(0,1fr) 32px;
+  align-items:start;
+  gap:clamp(18px,3vw,48px);
+}
+.gallery .tile:has(img,svg.plate) {grid-template-columns:24% minmax(0,1fr) 32px;align-items:center}
+.gallery .tile:hover {transform:none;color:var(--accent)}
+.gallery .tile .plate,.gallery .tile img {width:100%;height:auto;aspect-ratio:1.8;object-fit:cover;display:block;margin:0}
+.gallery .tile h3,.reading-list h3 {margin:0 0 9px;font-size:clamp(23px,2.1vw,31px);max-width:56ch;line-height:1.18}
+.gallery .tile p,.reading-list p {color:var(--sub);font:15px/1.55 var(--sans);margin:0}
+.reading-list p {font-style:italic}
+.gallery .kicker {margin-bottom:9px}
+.gallery .tile>.icon,.reading-list>a>.icon {
+  position:static;width:24px;height:24px;padding:0;
+  border:0;color:var(--accent);transition:transform .2s;
+}
+.reading-list>a:hover>.icon,.study:hover .icon {transform:translate(3px,-3px)}
+.reading-list .entry-date,.gallery .entry-date {margin-top:6px}
+.year {padding:20px 0}
+.year summary {font-size:15px;color:var(--sub);gap:18px}
+.year b {font:30px var(--display);color:var(--ink)}
+.year[open] summary .icon {transform:rotate(180deg)}
+.year .line {font:20px/1.4 var(--display);margin-left:8%}
+.paper {padding:26px 0 23px}
+.paper h3 {font:400 clamp(23px,2.1vw,30px)/1.18 var(--display);letter-spacing:-.025em;max-width:54ch}
+.paper .meta {color:var(--accent)}
+.paper .actions,.paper .actions button,.paper .doi {font-size:14px;letter-spacing:0}
+.paper .actions {gap:18px;row-gap:2px}
+.paper .actions button,.paper summary {color:var(--sub)}
+.paper .actions button:hover,.paper summary:hover {color:var(--accent)}
+.filters .field,.mini .field,select,.explorer .field {border-radius:3px;background:transparent}
+.filters label {font-size:13px}
+.filters select {background:var(--bg)}
+.explorer .tools {padding-block:18px}
+.year-label {font:italic 400 29px/1.1 var(--display);margin:14px 0}
+.detail .paper h1,.detail h1 {font-family:var(--display);font-weight:400}
+.detail .lead,.lead {font-size:clamp(21px,1.9vw,27px);letter-spacing:-.016em;line-height:1.48}
+.prose {font-size:20px}
+.line {padding-block:18px}
+
+// Research plates and lab
+.studies,.topics {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:clamp(24px,2.5vw,38px)}
+.study {display:flex;flex-direction:column;min-width:0}
+.plate {display:block;width:100%;height:auto;aspect-ratio:420/242}
+.plate-0 {background:#e7dfcb;color:#334f4d;--sun:#c75134}
+.plate-1 {background:#203f40;color:#bfdfce;--sun:#b6633d}
+.plate-2 {background:#b6452e;color:#ffdfad;--sun:#592f32}
+.study .kicker {margin:23px 0 11px;line-height:1.6}
+.study h3 {font-size:clamp(23px,2.1vw,30px);line-height:1.16;margin-bottom:24px}
+.study .source-line {display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-top:1px solid var(--border);padding-top:14px;color:var(--sub);font:15px/1.5 var(--serif);margin-top:auto}
+.study .icon {flex:none;transition:transform .2s}
+.topics .source-line {border:0;padding:18px 0 8px;color:inherit;margin-top:0}
+.topics h2 {font-size:clamp(24px,2.3vw,34px)}
+.topics .source-line .icon {margin-top:5px}
+.lab-feature {display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:start;padding:36px 0 12px;border-top:1px solid var(--rule)}
+.lab-feature .lead {margin:0 0 24px;color:var(--ink);font-size:clamp(22px,2.2vw,32px);line-height:1.38;text-wrap:pretty}
+.chart-heading,.authors-chart a {display:flex;align-items:center;justify-content:space-between;gap:16px}
+.chart-heading {padding-bottom:12px;font-size:12px;color:var(--sub)}
+.chart-heading h2 {font:600 12px/1.5 var(--sans);color:var(--accent);text-transform:uppercase;letter-spacing:.09em}
+.authors-chart:not(:has(a)){display:none}
+.authors-chart a {border-top:1px solid var(--border);padding:12px 0;font-size:15px;line-height:1.4}
+.authors-chart a span:first-child {width:42%}
+.authors-chart a span:last-child {width:2ch;text-align:right;font-variant-numeric:tabular-nums}
+.track {flex:1;height:5px;background:var(--panel)}
+.track i {display:block;height:100%;background:var(--accent)}
+@media(max-width:999px) {
+  .catalog-strip a {gap:10px;padding-inline:12px;font-size:13px}
+  .lab-feature {gap:5%}
+  .studies,.topics {grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+}
+@media(max-width:719px) {
+  .brand {font-size:24px}
+  .intro h1 {font-size:13vw}
+  .hero {padding-top:28px}
+  .hero .portrait {max-height:290px}
+  .catalog-strip {display:grid;grid-template-columns:1fr 1fr;gap:16px 0;padding-block:18px}
+  .catalog-strip a {justify-content:start}
+  .catalog-strip a:nth-child(odd) {padding-left:0;border:0}
+  .catalog-strip .icon {display:none}
+  .lab-feature,.studies,.topics,.directory {display:grid;grid-template-columns:1fr;gap:34px}
+  .directory {gap:0}
+  .lab-feature {padding-top:24px}
+  .study .kicker {margin:16px 0 8px}
+  .study h3 {margin-bottom:14px}
+  .reading-list>a,.gallery .tile,.gallery .tile:has(img,svg.plate) {grid-template-columns:minmax(0,1fr) 24px;gap:10px 12px}
+  .reading-list>a>div,.gallery .entry-copy {grid-column:1/-1;grid-row:2}
+  .gallery .tile:has(img,svg.plate) .entry-copy {grid-column:1}
+  .gallery .tile .plate,.gallery .tile img {grid-column:1/-1}
+  .reading-list .entry-date,.gallery .entry-date {margin:0}
+  .section-rule {margin-bottom:18px;gap:8px 16px}
+  .section-rule a {font-size:13px}
+  .paper .actions {gap:4px 14px}
+  .paper .actions,.paper .actions button,.paper .doi {font-size:13px}
+}
+@media print {
+  .catalog-strip,.hero .portrait {display:none}
+  .paper h3 {font-size:14pt}
+  .page-title {font-size:32pt}
+}

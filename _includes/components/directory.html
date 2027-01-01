@@ -1,0 +1,8 @@
+<div class="directory">
+{% for n in site.data.navigation %}
+  {% if n.group == 'more' and n.key != page.section %}
+    {% if include.related and n.key != 'notes' and n.key != 'articles' and n.key != 'open-science' and n.key != 'about' %}{% continue %}{% endif %}
+    <a href="{{ n.path | prepend:prefix | relative_url }}">{{ t[n.key] }}{% include global/icon.html i="ArrowUpRight" %}</a>
+  {% endif %}
+{% endfor %}
+</div>

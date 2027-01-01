@@ -1,0 +1,12 @@
+name: Nono Heryana
+credential: 
+institution: Universitas Singaperbangsa Karawang
+faculty: Faculty of Computer Science
+program: Information Systems
+role: Lecturer. Researcher. Dreamer.
+role_id: Dosen. Peneliti. Pengembang.
+email: nono@unsika.ac.id
+faculty_url: https://cs.unsika.ac.id/p/nono-heryana-mkom.html
+# Jekyll derives the bio, website description and interests from the public bibliography.
+contact: For correspondence about publications, research methods or collaboration, please use my university email.
+contact_id: Untuk korespondensi terkait publikasi, metode penelitian, atau kerja sama, silakan gunakan surel universitas saya.

@@ -1,0 +1,12 @@
+{% assign texts = include.item | publication_text:page.lang %}
+{% for section in texts %}
+  {% assign section_key = section[0] %}
+  {% if include.detail %}
+    <h2>{{ t[section_key] }}</h2><p>{{ section[1] | escape }}</p>
+  {% elsif include.excerpt %}
+    <p class="book-excerpt">{{ section[1] | truncate:200 | escape }}</p>
+    {% break %}
+  {% else %}
+    <details class="expand"><summary>{{ t[section_key] }} {% include global/icon.html i="ChevronDown" %}</summary><p>{{ section[1] | escape }}</p></details>
+  {% endif %}
+{% endfor %}

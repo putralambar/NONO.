@@ -1,0 +1,7 @@
+---
+layout: entry
+---
+{% include global/init.html %}
+{% include components/fields.html doc=page keys="members,contributors,location,event,website" %}
+<div class="prose lab-body">{{ content }}</div>
+{% include components/fields.html doc=page keys="materials,references" %}

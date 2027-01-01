@@ -1,0 +1,13 @@
+---
+layout: entry
+---
+{% include global/init.html %}
+<div class="prompt-sheet">
+  <pre id="prompt">{{ content | strip_html | strip }}</pre>
+  <div class="actions">
+    <button class="btn primary" data-copy>{% include global/icon.html i="Copy" %}{{ t.prompt }}</button>
+    <button class="btn" data-ext="md">Markdown ↓</button>
+    <button class="btn" data-ext="txt">{{ t.plain }} ↓</button>
+  </div>
+</div>
+{% include components/fields.html doc=page keys="usage,example,version,created" %}

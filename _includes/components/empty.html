@@ -1,0 +1,5 @@
+<div class="empty-collection">
+  <p class="lead">{% case page.section %}{% when 'datasets' %}{{ t.data_note }}{% when 'software' %}{{ t.no_software }}{% when 'talks' %}{{ t.no_talks }}{% else %}{{ t.empty }}{% endcase %}</p>
+  <h2 class="kicker">{{ t.explore_more }}</h2>
+  {% include components/directory.html related=true %}
+</div>

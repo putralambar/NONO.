@@ -1,0 +1,3 @@
+<form class="interactive mini"><label class="field">{% include global/icon.html i="Search" %}<input type="search" aria-label="{{ t.search }}" placeholder="{{ t.search }}"></label>
+{% if page.section == 'research' %}<select name="area" aria-label="{{ t.area }}"><option value="">{{ t.area }}</option></select><select name="status" aria-label="{{ t.status }}"><option value="">{{ t.status }}</option></select>{% else %}<select name="category" aria-label="{{ t.category }}"><option value="">{{ t.category }}</option></select>{% endif %}
+<button type="reset">{{ t.reset }}</button></form>

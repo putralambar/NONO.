@@ -1,0 +1,4 @@
+- {name: Google Scholar, icon: scholar, url: 'https://scholar.google.com/citations?user=OkLdAMQAAAAJ'}
+- {name: ORCID, icon: orcid, url: 'https://orcid.org/0000-0003-4969-9353'}
+- {name: Scopus, icon: scopus, url: 'https://www.scopus.com/authid/detail.uri?authorId=57219583852'}
+- {name: SINTA, icon: sinta, url: 'https://sinta.kemdiktisaintek.go.id/authors/profile/5975047'}

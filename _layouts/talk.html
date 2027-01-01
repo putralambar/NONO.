@@ -1,0 +1,7 @@
+---
+layout: entry
+---
+{% include global/init.html %}
+{% include components/fields.html doc=page keys="event,location,slides,video" %}
+<div class="prose talk-body">{{ content }}</div>
+{% include components/fields.html doc=page keys="materials,references,supplementary" %}

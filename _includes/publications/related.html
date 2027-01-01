@@ -1,0 +1,17 @@
+{% assign linked_docs = site.research | concat:site.projects | concat:site.datasets | concat:site.software | concat:site.teaching | concat:site.notes | concat:site.lab | concat:site.talks %}
+{% capture links %}
+  {% for d in linked_docs %}
+    {% if d.publications contains page.record.key %}<a class="line" href="{{ d.url | prepend:prefix | relative_url }}">{{ d.title | localize:page.lang,d.title_id | escape }} ↗</a>{% endif %}
+  {% endfor %}
+{% endcapture %}
+{% assign links = links | strip %}
+{% if links != '' %}<h2>{{ t.related }}</h2>{{ links }}{% endif %}
+{% if page.layout == 'book' %}
+  {% assign related = books | where_exp:'i','i.key != page.record.key' | slice:0,3 %}
+{% elsif page.record.areas.first %}
+  {% assign related = pubs | where_exp:'i','i.key != page.record.key' | where_exp:'i','i.areas contains page.record.areas.first' | slice:0,3 %}
+{% else %}{% assign related = nil %}{% endif %}
+{% if related.size > 0 %}
+  <h2>{% if page.layout == 'book' %}{{ t.other_books }}{% else %}{{ t.explore_more }}{% endif %}</h2>
+  {% include components/reading-list.html entries=related %}
+{% endif %}

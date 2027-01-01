@@ -1,0 +1,7 @@
+---
+layout: entry
+---
+{% include global/init.html %}
+{% include components/fields.html doc=page keys="status,research_areas,start_date,end_date,members,funding,objectives" %}
+<div class="prose research-body">{{ content }}</div>
+{% include components/fields.html doc=page keys="source_code,references,supplementary" %}

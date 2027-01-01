@@ -1,0 +1,59 @@
+html{scroll-padding-top:110px}
+.cv-brief .cv-long{display:none}
+[data-active=dark] .bust{filter:grayscale(1) brightness(.96) contrast(.98)}
+#appearance-status{position:absolute;right:var(--edge);top:100%;background:var(--ink);color:var(--bg);padding:6px 12px;border-radius:4px;font-size:13px}
+.heat td{font-variant-numeric:tabular-nums}
+.heat{table-layout:auto}
+[role=region]{overflow:auto}
+.filters .check{cursor:pointer}
+.tile h2{padding-right:36px}
+.tile.feature .interest{position:relative;width:fit-content;text-shadow:0 1px 4px var(--charcoal)}
+@media(max-width:410px){.counts{gap:10px}.dist{width:56%}.counts small{max-width:12ch}.utilities button{min-width:34px}}
+@media(max-width:360px){.btn{padding-inline:9px}.social a{font-size:12px}.intro .actions{gap:6px}.intro .actions .btn{font-size:12px}.intro .affiliation{font-size:12px}}
+button,.btn{touch-action:manipulation}
+dialog{border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--ink);padding:0;width:min(680px,92%);max-height:80dvh;box-shadow:0 20px 90px var(--shade)}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+dialog form,dialog label{display:flex;align-items:center;gap:16px;min-width:0}
+dialog form{padding:12px 20px;position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--border)}
+dialog label{flex:1}
+.citation,.matches{padding:16px 24px 28px}
+.matches h3{font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--sub);margin:18px 0 6px}
+.matches a{display:block;padding:8px;border-radius:5px}
+mark{color:var(--accent);background:var(--panel);font-weight:bold}
+.chip{background:var(--panel);padding:2px 12px;border-radius:5px}
+.year-label{font-size:26px;margin:16px 0;color:var(--accent)}
+.prose{font:19px/1.75 var(--serif);margin:36px 0;max-width:74ch}
+.prose p{margin:16px 0;color:var(--ink)}
+.prose h2,.detail h2,[data-net] h2,figure h2{font-size:clamp(24px,3vw,34px);margin:36px 0 14px}
+.prose a,.detail .line a,[data-net] .line a{text-decoration:underline;text-underline-offset:3px}
+pre,code{font:14px/1.65 var(--mono);background:var(--panel);white-space:pre-wrap;overflow-wrap:anywhere}
+pre{padding:20px;border-radius:6px}
+pre .k,pre .s,.highlight .kd{color:var(--accent)}
+.detail img{max-width:100%;height:auto}
+.stats{display:grid;gap:24px;align-items:start}
+table{border-collapse:collapse;font:15px/1.6 var(--sans);text-align:left;width:100%;table-layout:fixed}
+caption{text-align:left;font-size:20px;font-weight:bold;margin:20px 0}
+td,th{border-bottom:1px solid var(--border);padding:8px 4px;font-weight:400}
+.stats td{text-align:right}
+meter{width:65%;accent-color:var(--accent)}
+[data-net] .actions{margin:20px 0}
+[data-net] input,[data-net] select{flex:1}
+.canvas,figure svg{background:var(--surface);border-radius:8px}
+.canvas svg{display:block;touch-action:none;cursor:grab}
+.canvas circle,.canvas text{cursor:pointer}
+.selection{padding:24px 0}
+@media(min-width:880px){.stats{grid-template-columns:1fr 1fr}.paper h3{max-width:76ch}}
+@media(min-width:720px) and (max-width:999px){
+ .portrait{height:auto;aspect-ratio:1;margin-left:-32%;width:140%}
+ .intro p{max-width:88%}.portrait .a{left:24%}.portrait .c{display:none}.portrait .disc{height:76%}.intro .actions{max-width:92%}
+ .intro .social{display:grid;grid-template-columns:repeat(2,max-content);gap:6px 22px}
+ .intro h1{font-size:6.55vw}
+ .bento .tile:nth-child(5){grid-column:1/-1}
+}
+@media(max-width:719px){.intro h1{font-size:12.3vw}.tile{padding:20px}.heading{align-items:start}.heading span{display:block;margin-bottom:6px}.field{min-width:100%}.mini{gap:6px}.filters{position:static}}
+@media print{
+ :root{--ink:black!important;--bg:white!important;--sub:black!important;--accent:black!important;color-scheme:light!important}
+ header,footer,button,.actions,.crumbs,.skip,.social,.interactive,.canvas{display:none!important}
+ body{font-size:11pt}.wrap{width:100%}.detail h1{font-size:28pt}.detail h2{font-size:16pt;margin:18px 0 8px}
+ .line,.paper{break-inside:avoid;padding:8px 0}.paper h3{font-size:13pt}.lead{font-size:13pt}.explorer{display:block}
+}

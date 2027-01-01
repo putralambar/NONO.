@@ -1,0 +1,28 @@
+{% if works.size > 0 %}
+  {% include components/filter.html %}
+  {% include components/cards.html docs=works %}
+{% endif %}
+{% if f.publications and site.data.generated.topics.size > 0 %}
+  {% if works.size > 0 %}<h2>{{ t.interests }}</h2>{% endif %}
+  <div class="topics">
+  {% for topic in site.data.generated.topics limit:p.interests.size %}
+    <a class="study" href="{{ home }}publications/?{{ topic.filter }}={{ topic.name | url_encode }}">
+      {% include components/plate.html index=forloop.index0 %}
+      <div class="source-line"><h2>{{ topic.name | localize:page.lang,topic.name_id | escape }}</h2>{% include global/icon.html i="ArrowUpRight" %}</div>
+      <p>{{ topic.count }} {% if topic.count == 1 and page.lang == 'en' %}publication{% else %}{{ t.publications | downcase }}{% endif %}</p>
+    </a>
+  {% endfor %}
+  </div>
+  {% if site.data.generated.topics.size > p.interests.size %}
+    <details class="year"><summary>{{ t.more_areas }} {% include global/icon.html i="ChevronDown" %}</summary>
+      {% for topic in site.data.generated.topics offset:p.interests.size %}
+        <a class="line" href="{{ home }}publications/?{{ topic.filter }}={{ topic.name | url_encode }}">{{ topic.name | localize:page.lang,topic.name_id | escape }} <span>{{ topic.count }}</span></a>
+      {% endfor %}
+    </details>
+  {% endif %}
+{% elsif works.size == 0 %}<p class="lead">{{ p.bio | localize:page.lang,p.bio_id | escape }}</p>{% endif %}
+{% if f.publications and pubs.size > 0 %}
+<div class="section-rule"><h2>{{ t.timeline }}</h2><a href="{{ home }}publications/">{{ t.all_publications }} {% include global/icon.html i="ArrowRight" %}</a></div>
+{% include components/timeline.html %}
+{% endif %}
+{% if f.lab %}<h2><a href="{{ home }}lab/">{{ t.collab }} ↗</a></h2><p>{{ lab.overview | localize:page.lang,lab.overview_id }}</p>{% endif %}

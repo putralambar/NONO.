@@ -1,0 +1,24 @@
+---
+layout: default
+---
+{% include global/init.html %}
+{% include components/crumbs.html %}
+<div class="book-detail">
+  {% assign item = page.record %}
+  {% assign extra = site.books | where:'key',item.key | first %}
+  {% assign jacket = item.cover | default:extra.cover | resource %}
+  {% for volume in books %}{% if volume.key == item.key %}{% assign design = forloop.index0 | modulo:6 %}{% break %}{% endif %}{% endfor %}
+  <aside>
+    <div class="book" data-design="{{ design }}">{% include components/jacket.html %}</div>
+    <a class="text-link" href="{{ home }}books/">← {{ t.books }}</a>
+  </aside>
+  <div class="detail record">
+    {% include publications/row.html item=page.record detail=true %}
+    {% if extra %}
+      {% include components/fields.html doc=extra fallback=true %}
+      {% assign book_body = extra.content | localize:page.lang,extra.body_id %}
+      {% if book_body != empty %}<div class="prose">{{ book_body | markdownify }}</div>{% endif %}
+    {% endif %}
+    {% include publications/related.html %}
+  </div>
+</div>
