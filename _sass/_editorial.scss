@@ -149,7 +149,7 @@ footer {border-top-color:var(--rule);margin-top:var(--measure)}
 .authors-chart:not(:has(a)){display:none}
 .authors-chart a {border-top:1px solid var(--border);padding:12px 0;font-size:15px;line-height:1.4}
 .authors-chart a span:first-child {width:42%}
-.authors-chart a span:last-child {width:2ch;text-align:right;font-variant-numeric:tabular-nums}
+.authors-chart a span:last-child {width:2ch;flex-shrink:0;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 .track {flex:1;height:5px;background:var(--panel)}
 .track i {display:block;height:100%;background:var(--accent)}
 @media(max-width:999px) {
