@@ -68,13 +68,11 @@ nav>a:after {height:1px}
 .portrait {background:none}
 .portrait .disc {border-radius:48% 48% 0 0;bottom:0;height:83%;max-width:94%;background:var(--panel)}
 .portrait .dotgrid,.portrait .cross {display:none}
-.catalog-strip {display:flex;flex-wrap:wrap;border-block:1px solid var(--rule);padding-block:24px;row-gap:24px}
-.catalog-strip a {flex:1;display:flex;align-items:center;justify-content:center;gap:14px;padding-inline:18px;font-size:15px}
-.catalog-strip a + a {border-left:1px solid var(--border)}
-.catalog-strip .total {color:var(--accent);justify-content:flex-start;padding-left:0}
+.catalog-strip {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px 24px;border-block:1px solid var(--rule);padding-block:24px}
+.catalog-strip a {min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;font-size:15px}
+.catalog-strip .total {color:var(--accent)}
 .catalog-strip strong {font:400 clamp(32px,3.5vw,50px)/1 var(--display);letter-spacing:-.04em}
-.catalog-strip .icon {width:20px;height:20px;color:var(--sub)}
-.catalog-strip .total .icon {color:var(--accent)}
+.catalog-strip span {line-height:1.32}
 .catalog-strip a:hover strong {font-style:italic}
 footer {border-top-color:var(--rule);margin-top:var(--measure)}
 .mail {font-family:var(--display);font-weight:400;letter-spacing:-.035em}
@@ -153,7 +151,7 @@ footer {border-top-color:var(--rule);margin-top:var(--measure)}
 .track {flex:1;height:5px;background:var(--panel)}
 .track i {display:block;height:100%;background:var(--accent)}
 @media(max-width:999px) {
-  .catalog-strip a {gap:10px;padding-inline:12px;font-size:13px}
+  .catalog-strip a {gap:10px;font-size:13px}
   .lab-feature {gap:5%}
   .studies,.topics {grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 }
@@ -162,9 +160,8 @@ footer {border-top-color:var(--rule);margin-top:var(--measure)}
   .intro h1 {font-size:13vw}
   .hero {padding-top:28px}
   .hero .portrait {max-height:290px}
-  .catalog-strip {display:grid;grid-template-columns:1fr 1fr;gap:16px 0;padding-block:18px}
-  .catalog-strip a {justify-content:start}
-  .catalog-strip a:nth-child(odd) {padding-left:0;border:0}
+  .catalog-strip {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-block:18px}
+  .catalog-strip a {grid-template-columns:1fr;align-content:start;gap:4px}
   .lab-feature,.studies,.topics,.directory {display:grid;grid-template-columns:1fr;gap:34px}
   .directory {gap:0}
   .lab-feature {padding-top:24px}
