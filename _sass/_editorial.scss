@@ -73,7 +73,8 @@ nav>a:after {height:1px}
 .catalog-strip a + a {border-left:1px solid var(--border)}
 .catalog-strip .total {color:var(--accent);justify-content:flex-start;padding-left:0}
 .catalog-strip strong {font:400 clamp(32px,3.5vw,50px)/1 var(--display);letter-spacing:-.04em}
-.catalog-strip span {line-height:1.32}
+.catalog-strip .icon {width:20px;height:20px;color:var(--sub)}
+.catalog-strip .total .icon {color:var(--accent)}
 .catalog-strip a:hover strong {font-style:italic}
 footer {border-top-color:var(--rule);margin-top:var(--measure)}
 .mail {font-family:var(--display);font-weight:400;letter-spacing:-.035em}
@@ -164,7 +165,6 @@ footer {border-top-color:var(--rule);margin-top:var(--measure)}
   .catalog-strip {display:grid;grid-template-columns:1fr 1fr;gap:16px 0;padding-block:18px}
   .catalog-strip a {justify-content:start}
   .catalog-strip a:nth-child(odd) {padding-left:0;border:0}
-  .catalog-strip .icon {display:none}
   .lab-feature,.studies,.topics,.directory {display:grid;grid-template-columns:1fr;gap:34px}
   .directory {gap:0}
   .lab-feature {padding-top:24px}
