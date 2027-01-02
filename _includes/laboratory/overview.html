@@ -14,7 +14,7 @@
       {% if shown == 0 %}{% assign max_count = pair[1].size %}{% endif %}
       <a href="{{ home }}publications/?author={{ author_name | url_encode }}">
         <span>{{ author_name | escape }}</span>
-        <span class="track" aria-hidden="true"><i style="width:{{ pair[1].size | times:100.0 | divided_by:max_count }}%"></i></span>
+        <span class="track" aria-hidden="true"><i style="width:{{ pair[1].size | times:100.0 | divided_by:max_count | round:1 }}%"></i></span>
         <span>{{ pair[1].size }}</span>
       </a>
       {% assign shown = shown | plus:1 %}
