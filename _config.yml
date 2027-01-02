@@ -11,6 +11,7 @@ appearance:
   accent: "#C82F36"
   accent_dark: "#FF6268"
 features:
+  catalog_icons: false
   publications: true
   research: true
   projects: true

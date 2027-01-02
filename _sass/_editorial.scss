@@ -73,6 +73,8 @@ nav>a:after {height:1px}
 .catalog-strip .total {color:var(--accent)}
 .catalog-strip strong {font:400 clamp(32px,3.5vw,50px)/1 var(--display);letter-spacing:-.04em}
 .catalog-strip span {line-height:1.32}
+.catalog-strip .icon {width:20px;height:20px;color:var(--sub)}
+.catalog-strip .total .icon {color:var(--accent)}
 .catalog-strip a:hover strong {font-style:italic}
 footer {border-top-color:var(--rule);margin-top:var(--measure)}
 .mail {font-family:var(--display);font-weight:400;letter-spacing:-.035em}

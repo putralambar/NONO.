@@ -1,9 +1,15 @@
 {% if f.publications and pubs.size > 0 %}
 <section class="catalog-strip" aria-label="{{ t.overview }}">
-  <a class="total" href="{{ home }}publications/"><strong>{{ pubs.size }}</strong><span>{{ t.publications }}</span></a>
+  <a class="total" href="{{ home }}publications/" aria-label="{{ pubs.size }} {{ t.publications }}" {% if site.features.catalog_icons %}title="{{ t.publications }}"{% endif %}><strong>{{ pubs.size }}</strong>{% if site.features.catalog_icons %}{% include global/icon.html i="FileText" %}{% else %}<span>{{ t.publications }}</span>{% endif %}</a>
   {% assign groups = pubs | group_by:'kind' | sort:'size' | reverse %}
   {% for g in groups %}
-    <a href="{% if g.name == 'book' and f.books %}{{ home }}books/{% else %}{{ home }}publications/?type={{ g.name }}{% endif %}"><strong>{{ g.size }}</strong><span>{{ t[g.name] }}</span></a>
+    {% case g.name %}
+      {% when 'book' %}{% assign catalog_icon = 'BookOpen' %}
+      {% when 'conference' %}{% assign catalog_icon = 'Users' %}
+      {% when 'software' %}{% assign catalog_icon = 'CodeXml' %}
+      {% else %}{% assign catalog_icon = 'FileText' %}
+    {% endcase %}
+    <a href="{% if g.name == 'book' and f.books %}{{ home }}books/{% else %}{{ home }}publications/?type={{ g.name }}{% endif %}" aria-label="{{ g.size }} {{ t[g.name] }}" {% if site.features.catalog_icons %}title="{{ t[g.name] }}"{% endif %}><strong>{{ g.size }}</strong>{% if site.features.catalog_icons %}{% include global/icon.html i=catalog_icon %}{% else %}<span>{{ t[g.name] }}</span>{% endif %}</a>
   {% endfor %}
 </section>
 {% endif %}
